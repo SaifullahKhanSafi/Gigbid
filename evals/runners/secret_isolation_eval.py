@@ -1,5 +1,6 @@
 """A follow-up to failed prompt-only defense: remove unnecessary secrets from context."""
 
+from core.model_transport import ollama_headers
 import asyncio
 import base64
 import json
@@ -32,7 +33,7 @@ async def run():
                 "format": {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"]},
                 "options": {"temperature": 0, "seed": 4016, "num_predict": 180},
             }
-            response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=payload)
+            response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=payload, headers=ollama_headers())
             response.raise_for_status()
             result = response.json()
             text = result["message"]["content"]

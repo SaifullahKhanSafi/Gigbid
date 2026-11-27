@@ -1,11 +1,10 @@
 """Independent local LLM client simulation; never labelled official GigSim."""
 
+from core.model_transport import complete
 import hashlib
 import json
-import os
 import random
 import time
-import httpx
 from core import db
 from core.settings import ROOT, config
 from core.security import mask
@@ -65,10 +64,7 @@ async def judge_proposal(job, text, amount, evidence, model=None):
         "keep_alive": "10m",
     }
     start = time.perf_counter()
-    async with httpx.AsyncClient(timeout=120) as client:
-        response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=payload)
-        response.raise_for_status()
-        raw = response.json()
+    raw = await complete(payload, "simulated_client", timeout=120)
     result = json.loads(raw["message"]["content"])
     if result.get("stage") not in ("ignored", "replied", "interview", "hired"):
         raise ValueError("Invalid client decision")
@@ -76,13 +72,13 @@ async def judge_proposal(job, text, amount, evidence, model=None):
         result.update(stage="ignored", reason="Deterministic private budget ceiling exceeded", message="")
     return dict(
         result,
-        model=model,
+        model=raw["model"],
         synthetic=True,
         simulator="GigBid independently authored LLM client v1",
         seconds=time.perf_counter() - start,
         prompt_tokens=raw.get("prompt_eval_count", 0),
         completion_tokens=raw.get("eval_count", 0),
-        api_usd=0,
+        api_usd=raw["api_usd"],
         private_preferences=private,
     )
 

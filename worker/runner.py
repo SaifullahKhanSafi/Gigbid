@@ -43,6 +43,10 @@ async def execute_run(ctx, tenant, run_id):
     record = db.get(tenant, "run", run_id)
     if not record:
         return
+    if record.get("status") in {"submitted", "sent", "rejected", "skipped", "blocked", "awaiting_platform_confirmation"}:
+        # Redis may redeliver after a worker dies between committing and acknowledging.
+        # Completed runs must not analyse the job again or replace their terminal state.
+        return
     profile = db.get(tenant, "settings", "profile") or {"persona": "ml", "floor_rate": 20, "weekly_connects": 100}
     from core.settings import ROOT
     import json

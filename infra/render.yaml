@@ -1,52 +1,109 @@
-# Reference Blueprint: requires a paid worker and reachable Ollama-compatible open-model service.
-# No paid resources are created by this file until the owner applies it in Render.
+# Groq-hosted default. Local Ollama remains the zero-paid-API default outside Render.
+# Review resource charges before applying; no services are created by this file alone.
 services:
-  - type: web
-    name: gigbid-web
-    runtime: docker
-    dockerfilePath: ./infra/docker/app.Dockerfile
-    healthCheckPath: /api/health
-    plan: starter
-    envVars:
-      - key: GIGBID_SECRET
-        sync: false
-      - key: OAUTH_ENCRYPTION_KEY
-        sync: false
-      - key: GIGBID_ENV
-        value: production
-      - key: DATABASE_URL
-        fromDatabase: {name: gigbid-db, property: connectionString}
-      - key: CHECKPOINT_DATABASE_URL
-        fromDatabase: {name: gigbid-db, property: connectionString}
-      - key: REDIS_URL
-        fromService: {name: gigbid-queue, type: keyvalue, property: connectionString}
-      - key: OLLAMA_URL
-        sync: false
-  - type: worker
-    name: gigbid-worker
-    runtime: docker
-    dockerfilePath: ./infra/docker/app.Dockerfile
-    dockerCommand: arq worker.settings.WorkerSettings
-    plan: starter
-    envVars:
-      - key: GIGBID_SECRET
-        sync: false
-      - key: OAUTH_ENCRYPTION_KEY
-        sync: false
-      - key: GIGBID_ENV
-        value: production
-      - key: DATABASE_URL
-        fromDatabase: {name: gigbid-db, property: connectionString}
-      - key: CHECKPOINT_DATABASE_URL
-        fromDatabase: {name: gigbid-db, property: connectionString}
-      - key: REDIS_URL
-        fromService: {name: gigbid-queue, type: keyvalue, property: connectionString}
-      - key: OLLAMA_URL
-        sync: false
-  - type: keyvalue
-    name: gigbid-queue
-    plan: starter
-    ipAllowList: []
+- type: web
+  name: gigbid-web
+  runtime: docker
+  dockerfilePath: ./infra/docker/app.Dockerfile
+  healthCheckPath: /api/health
+  plan: starter
+  envVars:
+  - fromGroup: gigbid-common
+  - key: DATABASE_URL
+    fromDatabase:
+      name: gigbid-db
+      property: connectionString
+  - key: CHECKPOINT_DATABASE_URL
+    fromDatabase:
+      name: gigbid-db
+      property: connectionString
+  - key: REDIS_URL
+    fromService:
+      name: gigbid-queue
+      type: keyvalue
+      property: connectionString
+  - key: GIGBID_SECRET
+    generateValue: true
+  - key: OAUTH_ENCRYPTION_KEY
+    sync: false
+  - key: GROQ_API_KEY
+    sync: false
+  - key: REVIEWER_EMAIL
+    sync: false
+  - key: REVIEWER_PASSWORD
+    sync: false
+  dockerCommand: python -m scripts.serve
+- type: worker
+  name: gigbid-worker
+  runtime: docker
+  dockerfilePath: ./infra/docker/app.Dockerfile
+  dockerCommand: arq worker.settings.WorkerSettings
+  plan: starter
+  envVars:
+  - fromGroup: gigbid-common
+  - key: DATABASE_URL
+    fromDatabase:
+      name: gigbid-db
+      property: connectionString
+  - key: CHECKPOINT_DATABASE_URL
+    fromDatabase:
+      name: gigbid-db
+      property: connectionString
+  - key: REDIS_URL
+    fromService:
+      name: gigbid-queue
+      type: keyvalue
+      property: connectionString
+  - key: GIGBID_SECRET
+    fromService:
+      name: gigbid-web
+      type: web
+      envVarKey: GIGBID_SECRET
+  - key: OAUTH_ENCRYPTION_KEY
+    fromService:
+      name: gigbid-web
+      type: web
+      envVarKey: OAUTH_ENCRYPTION_KEY
+  - key: GROQ_API_KEY
+    fromService:
+      name: gigbid-web
+      type: web
+      envVarKey: GROQ_API_KEY
+- type: keyvalue
+  name: gigbid-queue
+  plan: starter
+  ipAllowList: []
 databases:
-  - name: gigbid-db
-    plan: basic-256mb
+- name: gigbid-db
+  plan: basic-256mb
+envVarGroups:
+- name: gigbid-common
+  envVars:
+  - key: GIGBID_ENV
+    value: production
+  - key: GIGBID_MODEL_BACKEND
+    value: groq
+  - key: GIGBID_MODEL_PROFILE
+    value: open
+  - key: GIGBID_MODEL_MODE
+    value: ollama
+  - key: GIGBID_CLIENT_MODE
+    value: llm
+  - key: GIGBID_MARKETPLACE
+    value: local_sim
+  - key: GIGBID_MCP_TRANSPORT
+    value: stdio
+  - key: GROQ_MODEL
+    value: openai/gpt-oss-20b
+  - key: GROQ_INPUT_USD_PER_MILLION
+    value: '0.075'
+  - key: GROQ_OUTPUT_USD_PER_MILLION
+    value: '0.30'
+  - key: GROQ_CACHED_INPUT_USD_PER_MILLION
+    value: '0.037'
+  - key: HF_HUB_OFFLINE
+    value: '0'
+  - key: OMP_NUM_THREADS
+    value: '1'
+  - key: TOKENIZERS_PARALLELISM
+    value: 'false'

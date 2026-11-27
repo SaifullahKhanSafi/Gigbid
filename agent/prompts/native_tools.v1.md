@@ -1,0 +1,1 @@
+Choose exactly one provided function to satisfy the user's read request. Use its required arguments exactly. Do not invent identifiers. Do not call a write tool. Return the native function call rather than a JSON plan or prose.

@@ -49,7 +49,7 @@ def password_matches(password, encoded):
 def mask(value):
     if isinstance(value, dict):
         return {
-            k: "[REDACTED]" if re.search("token|password|authorization|secret", k, re.I) else mask(v)
+            k: "[REDACTED]" if re.search("token|password|authorization|secret|api_key", k, re.I) else mask(v)
             for k, v in value.items()
         }
     if isinstance(value, list):

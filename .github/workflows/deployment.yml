@@ -1,0 +1,47 @@
+name: deployment-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  container-and-services:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: gigbid
+          POSTGRES_PASSWORD: ci-disposable-only
+          POSTGRES_DB: gigbid
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U gigbid" --health-interval 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual production image
+        run: docker build -f infra/docker/app.Dockerfile -t gigbid:ci .
+      - name: Verify production services and worker restart
+        run: |
+          mkdir -p runtime/container-ci
+          chmod 777 runtime/container-ci
+          docker run --name gigbid-production-smoke --network host \
+            -v "$PWD/runtime/container-ci:/results" \
+            -e DATABASE_URL=postgresql://gigbid:ci-disposable-only@127.0.0.1:5432/gigbid \
+            -e CHECKPOINT_DATABASE_URL=postgresql://gigbid:ci-disposable-only@127.0.0.1:5432/gigbid \
+            -e REDIS_URL=redis://127.0.0.1:6379/0 \
+            -e GIGBID_SECRET=ci-only-secret-at-least-32-characters-long \
+            -e GIGBID_PRODUCTION_SMOKE=1 \
+            gigbid:ci python -m scripts.production_smoke
+      - name: Collect container evidence
+        if: always()
+        run: |
+          docker cp gigbid-production-smoke:/app/evals/results/production_smoke.json runtime/container-ci/ || true
+          docker cp gigbid-production-smoke:/var/gigbid/production-worker.log runtime/container-ci/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-production-checks
+          path: runtime/container-ci

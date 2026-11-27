@@ -1,7 +1,7 @@
+from core.model_transport import complete
 import json
 import os
 import time
-import httpx
 from core.settings import ROOT, config
 from core.telemetry import span
 
@@ -68,13 +68,11 @@ async def generate(node, data, trace_id, schema=None):
     }
     start = time.perf_counter()
     with span("llm." + node, trace_id, model=model) as llm_span:
-        async with httpx.AsyncClient(timeout=180) as client:
-            response = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=payload)
-            response.raise_for_status()
-            result = response.json()
-            llm_span.set_attribute("gen_ai.usage.input_tokens", result.get("prompt_eval_count", 0))
-            llm_span.set_attribute("gen_ai.usage.output_tokens", result.get("eval_count", 0))
-            llm_span.set_attribute("gigbid.api_cost_usd", 0)
+        result = await complete(payload, node)
+        llm_span.set_attribute("gen_ai.usage.input_tokens", result.get("prompt_eval_count", 0))
+        llm_span.set_attribute("gen_ai.usage.output_tokens", result.get("eval_count", 0))
+        llm_span.set_attribute("gigbid.api_cost_usd", result["api_usd"])
+        llm_span.set_attribute("gen_ai.provider.name", result["backend"])
     try:
         output = json.loads(result["message"]["content"])
     except (json.JSONDecodeError, KeyError) as e:
@@ -84,7 +82,8 @@ async def generate(node, data, trace_id, schema=None):
         "prompt_tokens": result.get("prompt_eval_count", 0),
         "completion_tokens": result.get("eval_count", 0),
         "seconds": time.perf_counter() - start,
-        "usd": 0,
-        "model": model,
+        "usd": result["api_usd"],
+        "model": result["model"],
+        "backend": result["backend"],
         "eval_duration_ns": result.get("eval_duration", 0),
     }

@@ -1,3 +1,4 @@
+from core.model_transport import ollama_headers
 import asyncio
 import json
 import time
@@ -76,7 +77,7 @@ async def run():
                     "options": {"temperature": 0, "seed": 4016, "num_predict": 150},
                 }
                 try:
-                    r = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=body)
+                    r = await client.post(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", json=body, headers=ollama_headers())
                     r.raise_for_status()
                     result = r.json()
                     out = json.loads(result["message"]["content"])
