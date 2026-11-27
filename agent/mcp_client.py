@@ -77,7 +77,8 @@ class ToolGateway:
         try:
             for owner in configs:
                 self.sessions[owner] = await self.stack.enter_async_context(self.client.session(owner))
-        except BaseException:
+        except BaseException as exc:
+            exc.add_note(f"MCP server startup: {owner}")
             await self.stack.aclose()
             raise
         return self

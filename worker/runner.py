@@ -4,11 +4,12 @@ import asyncio
 from contextlib import asynccontextmanager
 import os
 import time
+import logging
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.types import Command
 from core import db
 from core.settings import RUNTIME, config
-from core.security import mask
+from core.errors import error_summary, error_traceback, contains_error
 from agent.mcp_client import ToolGateway, MarketplaceUnavailable
 from agent.graphs.bid_graph import build_bid_graph
 from agent.graphs.conversation_graph import build_conversation_graph
@@ -43,7 +44,14 @@ async def execute_run(ctx, tenant, run_id):
     record = db.get(tenant, "run", run_id)
     if not record:
         return
-    if record.get("status") in {"submitted", "sent", "rejected", "skipped", "blocked", "awaiting_platform_confirmation"}:
+    if record.get("status") in {
+        "submitted",
+        "sent",
+        "rejected",
+        "skipped",
+        "blocked",
+        "awaiting_platform_confirmation",
+    }:
         # Redis may redeliver after a worker dies between committing and acknowledging.
         # Completed runs must not analyse the job again or replace their terminal state.
         return
@@ -57,8 +65,10 @@ async def execute_run(ctx, tenant, run_id):
         profile["market_median"] = (stats.get(profile["persona"]) or stats["all"]).get("hourly_usd_median") or 45
     profile["style_memory"] = [x.value for x in MemoryStore().search((tenant, "style"))]
     resume = record.get("pending_approval")
+    phase = "MCP connection / checkpoint initialization"
     try:
         async with ToolGateway(tenant, run_id) as gateway, checkpoints() as saver:
+            phase = "graph initialization"
             graph = (
                 build_conversation_graph(gateway, saver)
                 if record["kind"] == "conversation"
@@ -68,6 +78,7 @@ async def execute_run(ctx, tenant, run_id):
                 "configurable": {"thread_id": tenant + ":" + run_id},
                 "recursion_limit": config()["budgets"]["max_graph_steps"],
             }
+            phase = "checkpoint read"
             snapshot = await graph.aget_state(cfg)
             previous_draft = snapshot.values.get("draft")
             if resume:
@@ -93,6 +104,7 @@ async def execute_run(ctx, tenant, run_id):
                 }
             persist(tenant, run_id, snapshot.values, "running")
             start = time.perf_counter()
+            phase = "graph execution"
             async for state in graph.astream(value, cfg, stream_mode="values"):
                 clean = {k: v for k, v in state.items() if k != "__interrupt__"}
                 if "__interrupt__" in state:
@@ -131,14 +143,16 @@ async def execute_run(ctx, tenant, run_id):
                 for event in state["events"]:
                     db.audit(tenant, run_id, event)
     except Exception as e:
+        details = error_summary(e)
+        logging.getLogger(__name__).error("Run %s failed during %s: %s\n%s", run_id, phase, details, error_traceback(e))
         latest = db.get(tenant, "run", run_id) or record
         latest.update(
-            status="queued_retry" if isinstance(e, MarketplaceUnavailable) else "needs_attention",
-            error=mask(str(e))[:1000],
+            status="queued_retry" if contains_error(e, MarketplaceUnavailable) else "needs_attention",
+            error=f"{phase}: {details}",
             updated=time.time(),
         )
         db.put(tenant, "run", run_id, latest)
-        db.audit(tenant, run_id, {"error": str(e), "type": type(e).__name__})
+        db.audit(tenant, run_id, {"error": details, "type": type(e).__name__, "phase": phase})
         if os.getenv("GIGBID_RAISE_ERRORS") == "1":
             raise
 
