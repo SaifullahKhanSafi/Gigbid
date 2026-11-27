@@ -34,6 +34,8 @@ def run():
         ]
     )
     for path in files:
+        if any(part in {".venv", "venv", "node_modules", "runtime"} for part in path.relative_to(ROOT).parts):
+            errors.append(f"Generated/private directory would be committed: {path.relative_to(ROOT)}")
         if path.name == ".env":
             errors.append("Private .env file would be committed")
         if path.suffix not in (".py", ".md", ".yaml", ".yml", ".toml", ".json", ".ts", ".tsx", ".txt"):

@@ -1,8 +1,11 @@
 name: synthetic-eval-gate
-on: [pull_request]
+on: [pull_request, push]
+permissions:
+  contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,4 +14,9 @@ jobs:
       - run: pip install .
       - run: python -m scripts.seed_data && python -m evals.runners.smoke
       - uses: actions/upload-artifact@v4
-        with: {name: synthetic-smoke-results, path: evals/results/smoke_decisions.json}
+        if: always()
+        with:
+          name: synthetic-smoke-results
+          path: |
+            evals/results/smoke_decisions.json
+            evals/results/smoke_claims.json

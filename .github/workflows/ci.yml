@@ -1,8 +1,11 @@
 name: test
 on: [pull_request, push]
+permissions:
+  contents: read
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,11 +18,22 @@ jobs:
       - run: python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
       - run: python -m scripts.ci_guard
       - run: ruff check .
-      - run: python -m pytest -q
+      - run: python -m pytest -q --junitxml=runtime/ci/python-tests.xml
         env: {HF_HUB_OFFLINE: '0'}
-      - run: npm ci && npm run generate:api && npm run build && npx playwright install --with-deps chrome && npm run test:e2e
+      - run: npm ci
+        working-directory: apps/web
+      - run: npm run generate:api && npm run format:check && npm run build
+        working-directory: apps/web
+      - run: npx playwright install --with-deps chrome
+        working-directory: apps/web
+      - run: npm run test:e2e
         working-directory: apps/web
         env: {HF_HUB_OFFLINE: '0', GIGBID_PYTHON: python}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: browser-report, path: apps/web/playwright-report}
+        with:
+          name: test-reports
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+            runtime/ci/python-tests.xml

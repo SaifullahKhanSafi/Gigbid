@@ -36,11 +36,20 @@ def draft_write(kind, text, key, approval_token, dry_run, trace_id):
     grant = decode(approval_token, "approved_write")
     if grant["sub"] != tenant() or grant.get("hash") != hash_value:
         raise PermissionError("Human approval required")
-    old = db.get(tenant(), kind, key)
-    if old and old["payload_hash"] != hash_value:
-        raise ValueError("Idempotency key content conflict")
-    result = old or dict(content, payload_hash=hash_value, synthetic=True)
-    db.put(tenant(), kind, key, result)
+    from mcp_servers.marketplace.adapters.local_sim import lock
+
+    user = tenant()
+    with db.connection() as conn:
+        lock(conn, "workspace:" + user)
+        old = db.get(user, kind, key, conn)
+        if old and old["payload_hash"] != hash_value:
+            raise ValueError("Idempotency key content conflict")
+        result = old or dict(content, payload_hash=hash_value, synthetic=True)
+        if kind == "calendar_hold":
+            if any(h.get("start") == text and h.get("idempotency_key") != key for h in db.scan(user, kind, conn)):
+                raise ValueError("Interview slot is already held")
+            result["start"] = text
+        db.put(user, kind, key, result, conn)
     audit_call(kind, content, result, trace_id)
     return result
 
@@ -52,9 +61,6 @@ def create_interview_hold(
     """Preview or create an approved tentative interview hold in the local mock calendar."""
     datetime.fromisoformat(start)
     result = draft_write("calendar_hold", start, idempotency_key, approval_token, dry_run, trace_id)
-    if not dry_run:
-        result["start"] = start
-        db.put(tenant(), "calendar_hold", idempotency_key, result)
     return result
 
 
