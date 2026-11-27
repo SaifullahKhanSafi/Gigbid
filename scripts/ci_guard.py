@@ -42,7 +42,7 @@ def run():
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         if re.search(
-            r"(?:ghp_[A-Za-z0-9]{30,}|sk-proj-[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)", text
+            r"(?:ghp_[A-Za-z0-9]{30,}|gsk_[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)", text
         ):
             errors.append(f"Possible secret in {path.relative_to(ROOT)}")
     official = ROOT / "gigsim"

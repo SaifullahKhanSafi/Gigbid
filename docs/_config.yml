@@ -1,0 +1,6 @@
+title: GigBid engineering notes
+description: Measured experiments in an evidence-grounded freelancer copilot
+url: https://saifullahkhansafi.github.io
+baseurl: /Gigbid
+markdown: kramdown
+exclude: [README.md]

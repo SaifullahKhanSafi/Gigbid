@@ -149,6 +149,53 @@ def run():
             "Official GigSim replies/hires, hidden results, independently human-calibrated judge scores, blind-panel preferences, actual November 2 policy adaptation and public deployment uptime are unavailable. Values remain null. No synthetic proxy is labelled as an official outcome.",
         ]
     )
+    native = read("native_tools")
+    if native and native.get("status") == "complete":
+        lines += [
+            "",
+            "## Native function calling and actual MCP execution",
+            "",
+            "Source: [native_tools.json](../evals/results/native_tools.json). Forty tasks per design; eight simple read requests repeated five times. The coarse wrapper has a different operation schema and argument examples. This is a low-diversity controlled probe, not broad tool-use capability.",
+            "",
+            "| Design | Selection | Exact arguments | MCP executed | Mean tokens |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for name, result in native["summary"].items():
+            lines.append(
+                f"| {name} | {result['selection_correct']:.3f} | {result['arguments_correct']:.3f} | {result['executed']:.3f} | {result['mean_tokens']:.1f} |"
+            )
+    proposals = read("proposal_variants")
+    if proposals and proposals.get("status") == "complete":
+        lines += [
+            "",
+            "## Paired proposal-stage comparison",
+            "",
+            "Source: [proposal_variants.json](../evals/results/proposal_variants.json). Thirty fixed bid-eligible synthetic jobs per variant, balanced across three personas. Retrieval, writer, verifier, one Critic and compliance are measured; no full-graph dispatch. API fee is zero for local models, excluding hardware/electricity. Local client outcomes are uncalibrated and separate from official GigSim. Error counts include model/JSON failures and client failures; a row can have a completed draft but a client-stage error.",
+            "",
+            "| Variant | Drafts / attempted | Errors | Raw rejected / plan | Final rejected / proposal | p95 proposal s | Mean API USD | Local reply rate |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for name, result in proposals["summary"].items():
+
+            def number(key):
+                value = result.get(key)
+                return "Unavailable" if value is None else f"{value:.4f}"
+
+            lines.append(
+                f"| {name} | {result['completed']} / {result['n']} | {result['errors']} | {number('raw_unsupported_per_plan')} | {number('unsupported_per_proposal')} | {number('p95_proposal_seconds')} | {number('mean_api_usd_per_proposal')} | {number('local_reply_rate')} |"
+            )
+        lines += [
+            "",
+            "Raw rejection is conservative grammar matching, not a human hallucination measure. Local reply rates are conditional on completed client evaluations, not all attempted jobs; inspect the row-level errors. Official outcome and calibrated quality columns remain unavailable until the real services and human ratings exist.",
+        ]
+    production = read("production_smoke")
+    if production:
+        lines += [
+            "",
+            "## Container and production services",
+            "",
+            "[production_smoke.json](../evals/results/production_smoke.json) records an actual Docker build and tests with Postgres, Redis and a separate Arq worker. Approval persisted across worker shutdown/restart, and replay created neither a second proposal nor a second wallet debit. Models were explicit test doubles and the marketplace was our synthetic fixture. This does not establish a Render deployment or real-model container latency.",
+        ]
     (ROOT / "docs/RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Preserve actual failed dev jobs with IDs and specific measured failure categories.
     failures = []

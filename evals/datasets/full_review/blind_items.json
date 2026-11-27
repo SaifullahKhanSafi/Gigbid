@@ -1,0 +1,557 @@
+[
+  {
+    "pair_id": "blind-00",
+    "job_id": "dev-ml-0001",
+    "job": {
+      "id": "dev-ml-0001",
+      "title": "Demand forecaster",
+      "description": "We need rolling forecasts with backtesting and seasonal features. Requirements: Python; time series; pandas. Please explain your relevant work and how you would validate delivery. Industry: retail. Hourly budget USD 67-80. Timeline to discuss.",
+      "skills": [
+        "Python",
+        "time series",
+        "pandas"
+      ],
+      "budget_min": 67,
+      "budget_max": 80,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 10,
+      "client_id": "client-ml-1",
+      "industry": "retail",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0001",
+      "created_at": "2026-10-02",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 14803,
+        "rating": 3.84,
+        "hires": 69,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Demand forecaster.\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-02-code]\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-10-code]\nI would start by reviewing the historical data and understanding the retail client's specific needs.\nI would validate the delivery through a series of unit tests and a comprehensive backtesting process.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Demand forecaster.\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-18-code]\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-02-code]\nI would start by reviewing the existing data and requirements, then implement rolling forecasts with backtesting and seasonal features using Python, time series, and pandas.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-01",
+    "job_id": "dev-web-0001",
+    "job": {
+      "id": "dev-web-0001",
+      "title": "Realtime board",
+      "description": "We need collaborative status updates with reconnect handling. Requirements: WebSockets; React; Redis. Please explain your relevant work and how you would validate delivery. Industry: services. Hourly budget USD 52-65. Timeline to discuss.",
+      "skills": [
+        "WebSockets",
+        "React",
+        "Redis"
+      ],
+      "budget_min": 52,
+      "budget_max": 65,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 10,
+      "client_id": "client-web-1",
+      "industry": "services",
+      "persona_hint": "web",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-web-0001",
+      "created_at": "2026-10-02",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 36830,
+        "rating": 3.98,
+        "hires": 4,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-readme]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-readme]\nI would start by reviewing the existing code and documentation to understand the specific requirements and implementation details.\nI would validate the delivery by conducting a code review, running the application, and performing integration tests to ensure it meets the client's needs.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-code]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-code]\nI would start by reviewing the existing code and case studies to understand the specific requirements and implementation details.\nI would validate the delivery by providing a detailed implementation plan, code snippets, and a test plan before beginning the project.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-02",
+    "job_id": "dev-data-0001",
+    "job": {
+      "id": "dev-data-0001",
+      "title": "Data quality checks",
+      "description": "We need schema checks and anomaly reports for daily ingestion. Requirements: Great Expectations; Python; SQL. Please explain your relevant work and how you would validate delivery. Industry: healthcare. Hourly budget USD 42-55. Timeline to discuss.",
+      "skills": [
+        "Great Expectations",
+        "Python",
+        "SQL"
+      ],
+      "budget_min": 42,
+      "budget_max": 55,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 10,
+      "client_id": "client-data-1",
+      "industry": "healthcare",
+      "persona_hint": "data",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-data-0001",
+      "created_at": "2026-10-02",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 52927,
+        "rating": 4.03,
+        "hires": 48,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Data quality checks.\nBuilt schema checks and anomaly reports for daily ingestion using Great Expectations, Python, SQL for a fictional healthcare client. [data-project-04-case_study]\nBuilt schema checks and anomaly reports for daily ingestion using Great Expectations, Python, SQL for a fictional healthcare client. [data-project-12-case_study]\nI would start by reviewing the client's requirements and existing data schema, then implement schema checks and anomaly reports using Great Expectations, Python, and SQL.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Data quality checks.\nBuilt schema checks and anomaly reports for daily ingestion using Great Expectations, Python, SQL for a fictional healthcare client. [data-project-04-case_study]\nBuilt schema checks and anomaly reports for daily ingestion using Great Expectations, Python, SQL for a fictional healthcare client. [data-project-12-case_study]\nI would start by reviewing the existing schema and data requirements, then implement schema checks and anomaly reports using Great Expectations, Python, and SQL.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-03",
+    "job_id": "dev-ml-0002",
+    "job": {
+      "id": "dev-ml-0002",
+      "title": "Semantic catalog search",
+      "description": "We need vector search with relevance tests and metadata filters. Requirements: embeddings; Qdrant; FastAPI. Please explain your relevant work and how you would validate delivery. Industry: commerce. Hourly budget USD 52-65. Timeline to discuss.",
+      "skills": [
+        "embeddings",
+        "Qdrant",
+        "FastAPI"
+      ],
+      "budget_min": 52,
+      "budget_max": 65,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 12,
+      "client_id": "client-ml-2",
+      "industry": "commerce",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0002",
+      "created_at": "2026-10-03",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 117025,
+        "rating": 3.72,
+        "hires": 79,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Semantic catalog search.\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-03-code]\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-11-code]\nI would start by reviewing the existing code and documentation from similar projects, then implement the vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Semantic catalog search.\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-03-case_study]\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-11-case_study]\nI would start by reviewing the project requirements and existing case studies to ensure a clear understanding of the task.\nI would then validate delivery through a series of code reviews, unit tests, and a demo session with the client.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-04",
+    "job_id": "dev-web-0002",
+    "job": {
+      "id": "dev-web-0002",
+      "title": "Realtime board",
+      "description": "We need collaborative status updates with reconnect handling. Requirements: WebSockets; React; Redis. Please explain your relevant work and how you would validate delivery. Industry: services. Hourly budget USD 33-46. Timeline to discuss.",
+      "skills": [
+        "WebSockets",
+        "React",
+        "Redis"
+      ],
+      "budget_min": 33,
+      "budget_max": 46,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 12,
+      "client_id": "client-web-2",
+      "industry": "services",
+      "persona_hint": "web",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-web-0002",
+      "created_at": "2026-10-03",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 128608,
+        "rating": 4.88,
+        "hires": 67,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-readme]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-readme]\nI would start by reviewing the existing code and documentation from previous projects, such as 'web-project-05' and 'web-project-13', to ensure a solid understanding of the requirements.\nI would then validate the delivery by conducting a series of tests, including functional and integration tests, and provide a detailed report on the implementation.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-code]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-code]\nI would explain my previous work on collaborative status updates using WebSockets, React, and Redis, and propose a step-by-step implementation plan.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-05",
+    "job_id": "dev-data-0002",
+    "job": {
+      "id": "dev-data-0002",
+      "title": "Experiment analysis",
+      "description": "We need A/B analysis with confidence intervals and guardrail metrics. Requirements: Python; statistics; pandas. Please explain your relevant work and how you would validate delivery. Industry: commerce. Hourly budget USD 28-41. Timeline to discuss.",
+      "skills": [
+        "Python",
+        "statistics",
+        "pandas"
+      ],
+      "budget_min": 28,
+      "budget_max": 41,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 12,
+      "client_id": "client-data-2",
+      "industry": "commerce",
+      "persona_hint": "data",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-data-0002",
+      "created_at": "2026-10-03",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 57311,
+        "rating": 4.09,
+        "hires": 49,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Experiment analysis.\nBuilt A/B analysis with confidence intervals and guardrail metrics using Python, statistics, pandas for a fictional commerce client. [data-project-10-case_study]\nBuilt A/B analysis with confidence intervals and guardrail metrics using Python, statistics, pandas for a fictional commerce client. [data-project-02-case_study]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Experiment analysis.\nBuilt A/B analysis with confidence intervals and guardrail metrics using Python, statistics, pandas for a fictional commerce client. [data-project-18-case_study]\nBuilt A/B analysis with confidence intervals and guardrail metrics using Python, statistics, pandas for a fictional commerce client. [data-project-02-case_study]\nI would also offer to conduct a small pilot project to demonstrate my capabilities.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-06",
+    "job_id": "dev-ml-0003",
+    "job": {
+      "id": "dev-ml-0003",
+      "title": "Demand forecaster",
+      "description": "We need rolling forecasts with backtesting and seasonal features. Requirements: Python; time series; pandas. Please explain your relevant work and how you would validate delivery. Industry: retail. Hourly budget USD 77-90. Timeline to discuss.",
+      "skills": [
+        "Python",
+        "time series",
+        "pandas"
+      ],
+      "budget_min": 77,
+      "budget_max": 90,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 14,
+      "client_id": "client-ml-3",
+      "industry": "retail",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0003",
+      "created_at": "2026-10-04",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 62541,
+        "rating": 4.92,
+        "hires": 67,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Demand forecaster.\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-02-code]\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-10-code]\nI would start by reviewing the client's data and requirements, then implement rolling forecasts with backtesting and seasonal features using Python, time series, and pandas.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Demand forecaster.\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-18-code]\nBuilt rolling forecasts with backtesting and seasonal features using Python, time series, pandas for a fictional retail client. [ml-project-02-code]\nI would start by reviewing the existing code and requirements, then implement rolling forecasts with backtesting and seasonal features using Python, time series, and pandas.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-07",
+    "job_id": "dev-data-0003",
+    "job": {
+      "id": "dev-data-0003",
+      "title": "Operations dashboard",
+      "description": "We need refreshable logistics KPIs with documented definitions. Requirements: Tableau; SQL; Excel. Please explain your relevant work and how you would validate delivery. Industry: logistics. Hourly budget USD 73-86. Timeline to discuss.",
+      "skills": [
+        "Tableau",
+        "SQL",
+        "Excel"
+      ],
+      "budget_min": 73,
+      "budget_max": 86,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 14,
+      "client_id": "client-data-3",
+      "industry": "logistics",
+      "persona_hint": "data",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-data-0003",
+      "created_at": "2026-10-04",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 124432,
+        "rating": 3.79,
+        "hires": 48,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Operations dashboard.\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-19-case_study]\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-03-case_study]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Operations dashboard.\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-11-code]\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-03-code]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-08",
+    "job_id": "dev-ml-0004",
+    "job": {
+      "id": "dev-ml-0004",
+      "title": "Semantic catalog search",
+      "description": "We need vector search with relevance tests and metadata filters. Requirements: embeddings; Qdrant; FastAPI. Please explain your relevant work and how you would validate delivery. Industry: commerce. Hourly budget USD 58-71. Timeline to discuss.",
+      "skills": [
+        "embeddings",
+        "Qdrant",
+        "FastAPI"
+      ],
+      "budget_min": 58,
+      "budget_max": 71,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 16,
+      "client_id": "client-ml-4",
+      "industry": "commerce",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0004",
+      "created_at": "2026-10-05",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 41659,
+        "rating": 4.2,
+        "hires": 0,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Semantic catalog search.\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-03-code]\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-11-code]\nI would start by reviewing the existing code and documentation from similar projects, then implement the vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Semantic catalog search.\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-03-case_study]\nBuilt vector search with relevance tests and metadata filters using embeddings, Qdrant, FastAPI for a fictional commerce client. [ml-project-11-case_study]\nI would start by reviewing the project requirements and existing case studies to ensure a clear understanding of the task.\nI would then validate delivery through a series of code reviews, unit tests, and a demo session with the client.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-09",
+    "job_id": "dev-web-0004",
+    "job": {
+      "id": "dev-web-0004",
+      "title": "Realtime board",
+      "description": "We need collaborative status updates with reconnect handling. Requirements: WebSockets; React; Redis. Please explain your relevant work and how you would validate delivery. Industry: services. Hourly budget USD 73-86. Timeline to discuss.",
+      "skills": [
+        "WebSockets",
+        "React",
+        "Redis"
+      ],
+      "budget_min": 73,
+      "budget_max": 86,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 16,
+      "client_id": "client-web-4",
+      "industry": "services",
+      "persona_hint": "web",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-web-0004",
+      "created_at": "2026-10-05",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 102133,
+        "rating": 3.57,
+        "hires": 8,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-code]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-code]\nI would start by reviewing the existing code and case studies to understand the specific requirements and implementation details.\nI would validate the delivery by providing a detailed implementation plan, code snippets, and a test plan before beginning the project.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Realtime board.\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-05-readme]\nBuilt collaborative status updates with reconnect handling using WebSockets, React, Redis for a fictional services client. [web-project-13-readme]\nI would start by reviewing the existing code and documentation to understand the specific requirements and implementation details.\nI would validate the delivery by conducting a code review, running the application, and performing integration tests to ensure it meets the client's needs.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-10",
+    "job_id": "dev-data-0004",
+    "job": {
+      "id": "dev-data-0004",
+      "title": "Operations dashboard",
+      "description": "We need refreshable logistics KPIs with documented definitions. Requirements: Tableau; SQL; Excel. Please explain your relevant work and how you would validate delivery. Industry: logistics. Hourly budget USD 80-93. Timeline to discuss.",
+      "skills": [
+        "Tableau",
+        "SQL",
+        "Excel"
+      ],
+      "budget_min": 80,
+      "budget_max": 93,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 16,
+      "client_id": "client-data-4",
+      "industry": "logistics",
+      "persona_hint": "data",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-data-0004",
+      "created_at": "2026-10-05",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 91355,
+        "rating": 4.54,
+        "hires": 16,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Operations dashboard.\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-11-code]\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-03-code]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Operations dashboard.\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-19-case_study]\nBuilt refreshable logistics KPIs with documented definitions using Tableau, SQL, Excel for a fictional logistics client. [data-project-03-case_study]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-11",
+    "job_id": "dev-ml-0005",
+    "job": {
+      "id": "dev-ml-0005",
+      "title": "Image defect inspector",
+      "description": "We need classification of factory defects with a held-out validation set. Requirements: PyTorch; computer vision; Docker. Please explain your relevant work and how you would validate delivery. Industry: manufacturing. Hourly budget USD 57-70. Timeline to discuss.",
+      "skills": [
+        "PyTorch",
+        "computer vision",
+        "Docker"
+      ],
+      "budget_min": 57,
+      "budget_max": 70,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 8,
+      "client_id": "client-ml-5",
+      "industry": "manufacturing",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0005",
+      "created_at": "2026-10-06",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 147361,
+        "rating": 3.82,
+        "hires": 48,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Image defect inspector.\nBuilt classification of factory defects with a held-out validation set using PyTorch, computer vision, Docker for a fictional manufacturing client. [ml-project-01-code]\nBuilt classification of factory defects with a held-out validation set using PyTorch, computer vision, Docker for a fictional manufacturing client. [ml-project-09-code]\nI would start by setting up a Docker container with PyTorch and computer vision libraries, then train a model on the provided dataset.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Image defect inspector.\nBuilt classification of factory defects with a held-out validation set using PyTorch, computer vision, Docker for a fictional manufacturing client. [ml-project-01-readme]\nBuilt classification of factory defects with a held-out validation set using PyTorch, computer vision, Docker for a fictional manufacturing client. [ml-project-17-readme]\nI would start by reviewing the provided dataset and setting up a Docker container with PyTorch and computer vision libraries.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-12",
+    "job_id": "dev-data-0005",
+    "job": {
+      "id": "dev-data-0005",
+      "title": "Marketing attribution",
+      "description": "We need campaign reporting with auditable attribution assumptions. Requirements: BigQuery; SQL; Looker. Please explain your relevant work and how you would validate delivery. Industry: services. Hourly budget USD 77-90. Timeline to discuss.",
+      "skills": [
+        "BigQuery",
+        "SQL",
+        "Looker"
+      ],
+      "budget_min": 77,
+      "budget_max": 90,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 8,
+      "client_id": "client-data-5",
+      "industry": "services",
+      "persona_hint": "data",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-data-0005",
+      "created_at": "2026-10-06",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 77040,
+        "rating": 4.2,
+        "hires": 57,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Marketing attribution.\nBuilt campaign reporting with auditable attribution assumptions using BigQuery, SQL, Looker for a fictional services client. [data-project-05-code]\nBuilt campaign reporting with auditable attribution assumptions using BigQuery, SQL, Looker for a fictional services client. [data-project-13-code]\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Marketing attribution.\nBuilt campaign reporting with auditable attribution assumptions using BigQuery, SQL, Looker for a fictional services client. [data-project-05-code]\nBuilt campaign reporting with auditable attribution assumptions using BigQuery, SQL, Looker for a fictional services client. [data-project-13-code]\nI would start by reviewing the client's requirements and existing data to ensure a clear understanding of the project scope.\nI would validate delivery through regular check-ins and by providing detailed documentation and test results.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-13",
+    "job_id": "dev-ml-0006",
+    "job": {
+      "id": "dev-ml-0006",
+      "title": "Document extractor",
+      "description": "We need structured extraction from invoices with field validation. Requirements: OCR; Python; Pydantic. Please explain your relevant work and how you would validate delivery. Industry: logistics. Hourly budget USD 54-67. Timeline to discuss.",
+      "skills": [
+        "OCR",
+        "Python",
+        "Pydantic"
+      ],
+      "budget_min": 54,
+      "budget_max": 67,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 10,
+      "client_id": "client-ml-6",
+      "industry": "logistics",
+      "persona_hint": "ml",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-ml-0006",
+      "created_at": "2026-10-07",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 66571,
+        "rating": 4.02,
+        "hires": 74,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Document extractor.\nBuilt structured extraction from invoices with field validation using OCR, Python, Pydantic for a fictional logistics client. [ml-project-05-code]\nBuilt structured extraction from invoices with field validation using OCR, Python, Pydantic for a fictional logistics client. [ml-project-13-code]\nI would start by reviewing the OCR data and defining the invoice fields to validate, then implement the extraction and validation using Python and Pydantic.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Document extractor.\nBuilt structured extraction from invoices with field validation using OCR, Python, Pydantic for a fictional logistics client. [ml-project-05-code]\nBuilt structured extraction from invoices with field validation using OCR, Python, Pydantic for a fictional logistics client. [ml-project-13-code]\nI would start by reviewing the OCR output to ensure accurate data, then implement the extraction logic in Python using Pydantic for validation.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  },
+  {
+    "pair_id": "blind-14",
+    "job_id": "dev-web-0006",
+    "job": {
+      "id": "dev-web-0006",
+      "title": "Tenant workspace",
+      "description": "We need tenant-scoped API authorization with integration tests. Requirements: FastAPI; React; Docker. Please explain your relevant work and how you would validate delivery. Industry: finance. Hourly budget USD 29-42. Timeline to discuss.",
+      "skills": [
+        "FastAPI",
+        "React",
+        "Docker"
+      ],
+      "budget_min": 29,
+      "budget_max": 42,
+      "budget_type": "hourly",
+      "currency": "USD",
+      "connects": 10,
+      "client_id": "client-web-6",
+      "industry": "finance",
+      "persona_hint": "web",
+      "synthetic": true,
+      "provenance": "GigBid synthetic local development fixture",
+      "source": "synthetic://jobs/dev-web-0006",
+      "created_at": "2026-10-07",
+      "screening_questions": [
+        "Describe comparable work with evidence."
+      ],
+      "client": {
+        "spend": 127242,
+        "rating": 3.92,
+        "hires": 53,
+        "verified": true
+      }
+    },
+    "proposal_A": "For this project, I would first confirm the inputs and acceptance criteria for Tenant workspace.\nBuilt tenant-scoped API authorization with integration tests using FastAPI, React, Docker for a fictional finance client. [web-project-19-readme]\nBuilt tenant-scoped API authorization with integration tests using FastAPI, React, Docker for a fictional finance client. [web-project-03-readme]\nI would start by reviewing the FastAPI, React, and Docker documentation to ensure a solid understanding of the technologies.\nI would validate the delivery by providing a detailed project plan and a sample implementation that demonstrates tenant-scoped API authorization with integration tests.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?",
+    "proposal_B": "For this project, I would first confirm the inputs and acceptance criteria for Tenant workspace.\nBuilt tenant-scoped API authorization with integration tests using FastAPI, React, Docker for a fictional finance client. [web-project-11-code]\nBuilt tenant-scoped API authorization with integration tests using FastAPI, React, Docker for a fictional finance client. [web-project-03-code]\nI would also propose a detailed implementation plan and timeline for the project.\nI would validate a small vertical slice before completing the remaining scope.\nCould you share sample inputs and the acceptance criteria?"
+  }
+]

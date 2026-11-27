@@ -33,6 +33,7 @@ models:
     pricing: router
     writer: writer
     critic: critic
+    quality_judge: critic
     liaison: liaison
   embeddings: sentence-transformers/all-MiniLM-L6-v2
   reranker: cross-encoder/ms-marco-MiniLM-L6-v2

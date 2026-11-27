@@ -1186,8 +1186,8 @@ function AnalyticsPage() {
               </dd>
             </div>
             <div>
-              <dt>Paid API spend</dt>
-              <dd>$0 · local open models</dd>
+              <dt>Recorded API cost estimate</dt>
+              <dd>${Number(data?.api_usd ?? 0).toFixed(6)}</dd>
             </div>
             <div>
               <dt>Official reply / hire rate</dt>
@@ -1195,7 +1195,8 @@ function AnalyticsPage() {
             </div>
           </dl>
           <p className="muted">
-            Hardware and electricity costs are excluded from paid API spend.
+            Successful-call token estimates exclude hardware, electricity,
+            credits, taxes and failed-call billing.
           </p>
         </section>
         <section className="panel">

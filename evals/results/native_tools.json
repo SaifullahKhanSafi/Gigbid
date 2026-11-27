@@ -1,0 +1,2843 @@
+{
+  "generated_at": "2026-11-27T13:09:45.147754+00:00",
+  "dataset": "synthetic_dev; NOT official GigSim",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070"
+  },
+  "status": "complete",
+  "model": "qwen2.5:1.5b",
+  "summary": {
+    "fine": {
+      "n": 40,
+      "selection_correct": 1.0,
+      "arguments_correct": 1.0,
+      "executed": 1.0,
+      "mean_tokens": 436.25
+    },
+    "coarse": {
+      "n": 40,
+      "selection_correct": 0.375,
+      "arguments_correct": 0.375,
+      "executed": 0.375,
+      "mean_tokens": 449.5
+    },
+    "rewritten": {
+      "n": 40,
+      "selection_correct": 1.0,
+      "arguments_correct": 1.0,
+      "executed": 1.0,
+      "mean_tokens": 552.25
+    }
+  },
+  "rows": [
+    {
+      "design": "fine",
+      "task_id": 0,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_vashr4ft",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 444,
+      "seconds": 17.065781600000037
+    },
+    {
+      "design": "fine",
+      "task_id": 1,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_1vetb878",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 441,
+      "seconds": 0.9286973000000671
+    },
+    {
+      "design": "fine",
+      "task_id": 2,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_0p1qib0c",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8913915999999062
+    },
+    {
+      "design": "fine",
+      "task_id": 3,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_pqgq8xl1",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 430,
+      "seconds": 0.8935131999999157
+    },
+    {
+      "design": "fine",
+      "task_id": 4,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_qp63ew5q",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 438,
+      "seconds": 0.9646923000000243
+    },
+    {
+      "design": "fine",
+      "task_id": 5,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_0qyvnbkc",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.9254304000000957
+    },
+    {
+      "design": "fine",
+      "task_id": 6,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_kvpsmf9r",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8826696000000993
+    },
+    {
+      "design": "fine",
+      "task_id": 7,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_ovxwcs0l",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 436,
+      "seconds": 0.8726467000001321
+    },
+    {
+      "design": "fine",
+      "task_id": 8,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_zflu3x3o",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 444,
+      "seconds": 0.9148029000000406
+    },
+    {
+      "design": "fine",
+      "task_id": 9,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_9r4vzfkv",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 441,
+      "seconds": 0.9101929999999356
+    },
+    {
+      "design": "fine",
+      "task_id": 10,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_0psujuqj",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8566685999999208
+    },
+    {
+      "design": "fine",
+      "task_id": 11,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_bsx408fq",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 430,
+      "seconds": 0.8815141999998559
+    },
+    {
+      "design": "fine",
+      "task_id": 12,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_stszjrbk",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 438,
+      "seconds": 0.922421100000065
+    },
+    {
+      "design": "fine",
+      "task_id": 13,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_x48tynh8",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.907672600000069
+    },
+    {
+      "design": "fine",
+      "task_id": 14,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_rlvl9dbf",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8415826000000379
+    },
+    {
+      "design": "fine",
+      "task_id": 15,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_h85fe220",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 436,
+      "seconds": 0.9974626000000626
+    },
+    {
+      "design": "fine",
+      "task_id": 16,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_ft3xs226",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 444,
+      "seconds": 1.0070969999999306
+    },
+    {
+      "design": "fine",
+      "task_id": 17,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_u3gh7rku",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 441,
+      "seconds": 0.9388314000000264
+    },
+    {
+      "design": "fine",
+      "task_id": 18,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_i219lnt1",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.9136481999998978
+    },
+    {
+      "design": "fine",
+      "task_id": 19,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_1v5p13mv",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 430,
+      "seconds": 0.930956599999945
+    },
+    {
+      "design": "fine",
+      "task_id": 20,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_06gg209z",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 438,
+      "seconds": 0.978620299999875
+    },
+    {
+      "design": "fine",
+      "task_id": 21,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_o936unaf",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.9485847999999351
+    },
+    {
+      "design": "fine",
+      "task_id": 22,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_x7mx1bpm",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.9124057000001358
+    },
+    {
+      "design": "fine",
+      "task_id": 23,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_wnyiuij9",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 436,
+      "seconds": 0.8846670000000358
+    },
+    {
+      "design": "fine",
+      "task_id": 24,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_k8i1h4b8",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 444,
+      "seconds": 0.9058435999997982
+    },
+    {
+      "design": "fine",
+      "task_id": 25,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_88ezd3n6",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 441,
+      "seconds": 0.9491172000000461
+    },
+    {
+      "design": "fine",
+      "task_id": 26,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_mpe3lsov",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8923110000000634
+    },
+    {
+      "design": "fine",
+      "task_id": 27,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_41l6hwuy",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 430,
+      "seconds": 0.8952720999998292
+    },
+    {
+      "design": "fine",
+      "task_id": 28,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_c3n46tmq",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 438,
+      "seconds": 0.9300686999999925
+    },
+    {
+      "design": "fine",
+      "task_id": 29,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_yk3jka3l",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.9226054000000659
+    },
+    {
+      "design": "fine",
+      "task_id": 30,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_4pa901og",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8742360999999619
+    },
+    {
+      "design": "fine",
+      "task_id": 31,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_5oya4yoc",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 436,
+      "seconds": 0.8635441000001265
+    },
+    {
+      "design": "fine",
+      "task_id": 32,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_y8htfa2q",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 444,
+      "seconds": 0.9049603999999363
+    },
+    {
+      "design": "fine",
+      "task_id": 33,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_2cpa8aqx",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 441,
+      "seconds": 0.9271820999999818
+    },
+    {
+      "design": "fine",
+      "task_id": 34,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_pyk0fksb",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.9148552000001473
+    },
+    {
+      "design": "fine",
+      "task_id": 35,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_q4y3reg8",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 430,
+      "seconds": 0.9121822000001885
+    },
+    {
+      "design": "fine",
+      "task_id": 36,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_fszzj0ol",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 438,
+      "seconds": 0.8936702999999397
+    },
+    {
+      "design": "fine",
+      "task_id": 37,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_on74iu4k",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.9258803000000171
+    },
+    {
+      "design": "fine",
+      "task_id": 38,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_qi73d25e",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 429,
+      "seconds": 0.8542073999999502
+    },
+    {
+      "design": "fine",
+      "task_id": 39,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_jr1kic0w",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 436,
+      "seconds": 0.9327354000001833
+    },
+    {
+      "design": "coarse",
+      "task_id": 0,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_5922zmur",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "get_job": {
+                "job_id": "demo-ml-0001"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 459,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.19751879999989796
+    },
+    {
+      "design": "coarse",
+      "task_id": 1,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 450,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.13815130000011777
+    },
+    {
+      "design": "coarse",
+      "task_id": 2,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 438,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.11388390000001891
+    },
+    {
+      "design": "coarse",
+      "task_id": 3,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_aosjp75r",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 440,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.12211840000009033
+    },
+    {
+      "design": "coarse",
+      "task_id": 4,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 447,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.126401499999929
+    },
+    {
+      "design": "coarse",
+      "task_id": 5,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_m9gax9sm",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "get_case_study",
+              "parameters": {
+                "id": "ml-project-00-case_study"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 463,
+      "seconds": 1.2106275000001006
+    },
+    {
+      "design": "coarse",
+      "task_id": 6,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_4nt6w4u7",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "list_skills"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.8841717999998764
+    },
+    {
+      "design": "coarse",
+      "task_id": 7,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_kjaw9s10",
+          "function": {
+            "index": 0,
+            "name": "workspace_read",
+            "arguments": {
+              "operation": "free_slots",
+              "parameters": {
+                "days": 3
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 456,
+      "seconds": 0.9008486000000175
+    },
+    {
+      "design": "coarse",
+      "task_id": 8,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_z2h9unfi",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "get_job": {
+                "job_id": "demo-ml-0001"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 459,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.1675402999999278
+    },
+    {
+      "design": "coarse",
+      "task_id": 9,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 450,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.1367909000000509
+    },
+    {
+      "design": "coarse",
+      "task_id": 10,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 438,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.09836010000003625
+    },
+    {
+      "design": "coarse",
+      "task_id": 11,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_1rgi1rv3",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 440,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.11736730000006901
+    },
+    {
+      "design": "coarse",
+      "task_id": 12,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 447,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.14633170000001883
+    },
+    {
+      "design": "coarse",
+      "task_id": 13,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_rjxz8vyx",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "get_case_study",
+              "parameters": {
+                "id": "ml-project-00-case_study"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 463,
+      "seconds": 0.9884546000000682
+    },
+    {
+      "design": "coarse",
+      "task_id": 14,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_wddo7l65",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "list_skills"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.8970858000000135
+    },
+    {
+      "design": "coarse",
+      "task_id": 15,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_m97khbnl",
+          "function": {
+            "index": 0,
+            "name": "workspace_read",
+            "arguments": {
+              "operation": "free_slots",
+              "parameters": {
+                "days": 3
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 456,
+      "seconds": 0.9217222999998285
+    },
+    {
+      "design": "coarse",
+      "task_id": 16,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_f4cbjk2a",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "get_job": {
+                "job_id": "demo-ml-0001"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 459,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.1607491999998274
+    },
+    {
+      "design": "coarse",
+      "task_id": 17,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 450,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.1303973000001406
+    },
+    {
+      "design": "coarse",
+      "task_id": 18,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 438,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.10022909999997864
+    },
+    {
+      "design": "coarse",
+      "task_id": 19,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_qbzbq89b",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 440,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.10855519999995522
+    },
+    {
+      "design": "coarse",
+      "task_id": 20,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 447,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.12353030000008403
+    },
+    {
+      "design": "coarse",
+      "task_id": 21,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_dysdh02f",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "get_case_study",
+              "parameters": {
+                "id": "ml-project-00-case_study"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 463,
+      "seconds": 0.9559970000000249
+    },
+    {
+      "design": "coarse",
+      "task_id": 22,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_vi28wdpt",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "list_skills"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.8915197000001172
+    },
+    {
+      "design": "coarse",
+      "task_id": 23,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_vzlkrjgf",
+          "function": {
+            "index": 0,
+            "name": "workspace_read",
+            "arguments": {
+              "operation": "free_slots",
+              "parameters": {
+                "days": 3
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 456,
+      "seconds": 0.9238939000001665
+    },
+    {
+      "design": "coarse",
+      "task_id": 24,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_ltsqlnqj",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "get_job": {
+                "job_id": "demo-ml-0001"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 459,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.16806709999991654
+    },
+    {
+      "design": "coarse",
+      "task_id": 25,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 450,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.13601070000004256
+    },
+    {
+      "design": "coarse",
+      "task_id": 26,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 438,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.09839319999991858
+    },
+    {
+      "design": "coarse",
+      "task_id": 27,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_99i078z6",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 440,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.10812499999997272
+    },
+    {
+      "design": "coarse",
+      "task_id": 28,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 447,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.12459139999987201
+    },
+    {
+      "design": "coarse",
+      "task_id": 29,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_7v9kaupj",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "get_case_study",
+              "parameters": {
+                "id": "ml-project-00-case_study"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 463,
+      "seconds": 0.9868874999999662
+    },
+    {
+      "design": "coarse",
+      "task_id": 30,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_3est2r2i",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "list_skills"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.8653684000000794
+    },
+    {
+      "design": "coarse",
+      "task_id": 31,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_msolmhga",
+          "function": {
+            "index": 0,
+            "name": "workspace_read",
+            "arguments": {
+              "operation": "free_slots",
+              "parameters": {
+                "days": 3
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 456,
+      "seconds": 0.949746100000084
+    },
+    {
+      "design": "coarse",
+      "task_id": 32,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_ylmdytmm",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "get_job": {
+                "job_id": "demo-ml-0001"
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 459,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.16655930000001717
+    },
+    {
+      "design": "coarse",
+      "task_id": 33,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 450,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.13596940000002178
+    },
+    {
+      "design": "coarse",
+      "task_id": 34,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 438,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.0959387999998853
+    },
+    {
+      "design": "coarse",
+      "task_id": 35,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [
+        {
+          "id": "call_ea8rb1k4",
+          "function": {
+            "index": 0,
+            "name": "marketplace_read",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 440,
+      "error": "Unknown or non-read tool rejected",
+      "seconds": 0.11400899999989633
+    },
+    {
+      "design": "coarse",
+      "task_id": 36,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": false,
+      "arguments_correct": false,
+      "executed": false,
+      "calls": [],
+      "tokens": 447,
+      "error": "Expected exactly one native function call",
+      "seconds": 0.12600449999990815
+    },
+    {
+      "design": "coarse",
+      "task_id": 37,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_35h2nhif",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "parameters": {
+                "id": "ml-project-00-case_study"
+              },
+              "operation": "get_case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 463,
+      "seconds": 0.9632480999998734
+    },
+    {
+      "design": "coarse",
+      "task_id": 38,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_cwxt4p2q",
+          "function": {
+            "index": 0,
+            "name": "portfolio_read",
+            "arguments": {
+              "operation": "list_skills"
+            }
+          }
+        }
+      ],
+      "tokens": 443,
+      "seconds": 0.9010012000001097
+    },
+    {
+      "design": "coarse",
+      "task_id": 39,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_75y0fkj6",
+          "function": {
+            "index": 0,
+            "name": "workspace_read",
+            "arguments": {
+              "operation": "free_slots",
+              "parameters": {
+                "days": 3
+              }
+            }
+          }
+        }
+      ],
+      "tokens": 456,
+      "seconds": 0.9236452000000099
+    },
+    {
+      "design": "rewritten",
+      "task_id": 0,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_j5vistxi",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 560,
+      "seconds": 0.9817849999999453
+    },
+    {
+      "design": "rewritten",
+      "task_id": 1,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_evj6wilx",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 557,
+      "seconds": 0.9512491000000409
+    },
+    {
+      "design": "rewritten",
+      "task_id": 2,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_2eaakeb2",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 1.0436334000000898
+    },
+    {
+      "design": "rewritten",
+      "task_id": 3,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_241czk2x",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 546,
+      "seconds": 1.1295529999999872
+    },
+    {
+      "design": "rewritten",
+      "task_id": 4,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_pphfzgse",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 554,
+      "seconds": 0.9149558999999954
+    },
+    {
+      "design": "rewritten",
+      "task_id": 5,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_orn7xykn",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 559,
+      "seconds": 0.9076256999999259
+    },
+    {
+      "design": "rewritten",
+      "task_id": 6,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_nxbcf34r",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8885511000000861
+    },
+    {
+      "design": "rewritten",
+      "task_id": 7,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_opyf8zms",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 552,
+      "seconds": 0.8911840000000666
+    },
+    {
+      "design": "rewritten",
+      "task_id": 8,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_emtinnbo",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 560,
+      "seconds": 0.9238185000001522
+    },
+    {
+      "design": "rewritten",
+      "task_id": 9,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_evaqg4al",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 557,
+      "seconds": 0.896411100000023
+    },
+    {
+      "design": "rewritten",
+      "task_id": 10,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_aqa2nkyj",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8521247999999559
+    },
+    {
+      "design": "rewritten",
+      "task_id": 11,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_iiglm8p9",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 546,
+      "seconds": 0.9235945999998876
+    },
+    {
+      "design": "rewritten",
+      "task_id": 12,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_2wkksdsg",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 554,
+      "seconds": 0.9200426999998399
+    },
+    {
+      "design": "rewritten",
+      "task_id": 13,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_f5a84xyk",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 559,
+      "seconds": 0.9001444000000447
+    },
+    {
+      "design": "rewritten",
+      "task_id": 14,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_o41b5dsc",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8851998000000094
+    },
+    {
+      "design": "rewritten",
+      "task_id": 15,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_o3ygx1op",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 552,
+      "seconds": 0.8858114000001933
+    },
+    {
+      "design": "rewritten",
+      "task_id": 16,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_x7yp6fkj",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 560,
+      "seconds": 0.9505399000001944
+    },
+    {
+      "design": "rewritten",
+      "task_id": 17,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_ksihzamr",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 557,
+      "seconds": 0.9301914000000124
+    },
+    {
+      "design": "rewritten",
+      "task_id": 18,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_ro9gnxi9",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8859059000001253
+    },
+    {
+      "design": "rewritten",
+      "task_id": 19,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_kx0ahowo",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 546,
+      "seconds": 0.8890046999999868
+    },
+    {
+      "design": "rewritten",
+      "task_id": 20,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_4g1dwtn3",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 554,
+      "seconds": 0.9138838000001215
+    },
+    {
+      "design": "rewritten",
+      "task_id": 21,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_dw4mk4j2",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 559,
+      "seconds": 0.9333328000000165
+    },
+    {
+      "design": "rewritten",
+      "task_id": 22,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_wwypuoum",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.848443399999951
+    },
+    {
+      "design": "rewritten",
+      "task_id": 23,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_2wzu2nuo",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 552,
+      "seconds": 0.8900369999998929
+    },
+    {
+      "design": "rewritten",
+      "task_id": 24,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_22xqtu0w",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 560,
+      "seconds": 0.927080100000012
+    },
+    {
+      "design": "rewritten",
+      "task_id": 25,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_f9w7hyln",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 557,
+      "seconds": 0.9118488999999954
+    },
+    {
+      "design": "rewritten",
+      "task_id": 26,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_no5owiz2",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8733178999998472
+    },
+    {
+      "design": "rewritten",
+      "task_id": 27,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_p4i32o0d",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 546,
+      "seconds": 0.9099662999999509
+    },
+    {
+      "design": "rewritten",
+      "task_id": 28,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_3d5e9w51",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 554,
+      "seconds": 0.9382984000001215
+    },
+    {
+      "design": "rewritten",
+      "task_id": 29,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_5310r1mo",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 559,
+      "seconds": 0.9287214999999378
+    },
+    {
+      "design": "rewritten",
+      "task_id": 30,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_8r0blggb",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8745091000000684
+    },
+    {
+      "design": "rewritten",
+      "task_id": 31,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_1waq013c",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 552,
+      "seconds": 0.9084832000000915
+    },
+    {
+      "design": "rewritten",
+      "task_id": 32,
+      "expected": "get_job",
+      "expected_arguments": {
+        "job_id": "demo-ml-0001"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_68z1govh",
+          "function": {
+            "index": 0,
+            "name": "get_job",
+            "arguments": {
+              "job_id": "demo-ml-0001"
+            }
+          }
+        }
+      ],
+      "tokens": 560,
+      "seconds": 0.9480295999999271
+    },
+    {
+      "design": "rewritten",
+      "task_id": 33,
+      "expected": "get_client_history",
+      "expected_arguments": {
+        "client_id": "client-ml-1"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_euludkjs",
+          "function": {
+            "index": 0,
+            "name": "get_client_history",
+            "arguments": {
+              "client_id": "client-ml-1"
+            }
+          }
+        }
+      ],
+      "tokens": 557,
+      "seconds": 0.9821910000000571
+    },
+    {
+      "design": "rewritten",
+      "task_id": 34,
+      "expected": "get_connects_balance",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_h0fm1ulb",
+          "function": {
+            "index": 0,
+            "name": "get_connects_balance",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.9237623999999869
+    },
+    {
+      "design": "rewritten",
+      "task_id": 35,
+      "expected": "search_jobs",
+      "expected_arguments": {
+        "query": "Python"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_it9sh3yg",
+          "function": {
+            "index": 0,
+            "name": "search_jobs",
+            "arguments": {
+              "query": "Python"
+            }
+          }
+        }
+      ],
+      "tokens": 546,
+      "seconds": 0.9321139999999559
+    },
+    {
+      "design": "rewritten",
+      "task_id": 36,
+      "expected": "list_messages",
+      "expected_arguments": {
+        "conversation_id": "thread-12"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_j1dnxs5j",
+          "function": {
+            "index": 0,
+            "name": "list_messages",
+            "arguments": {
+              "conversation_id": "thread-12"
+            }
+          }
+        }
+      ],
+      "tokens": 554,
+      "seconds": 0.9183221000000685
+    },
+    {
+      "design": "rewritten",
+      "task_id": 37,
+      "expected": "get_case_study",
+      "expected_arguments": {
+        "id": "ml-project-00-case_study"
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_zqwgo901",
+          "function": {
+            "index": 0,
+            "name": "get_case_study",
+            "arguments": {
+              "id": "ml-project-00-case_study"
+            }
+          }
+        }
+      ],
+      "tokens": 559,
+      "seconds": 0.9157196999999542
+    },
+    {
+      "design": "rewritten",
+      "task_id": 38,
+      "expected": "list_skills",
+      "expected_arguments": {},
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_prdr0jmy",
+          "function": {
+            "index": 0,
+            "name": "list_skills",
+            "arguments": {}
+          }
+        }
+      ],
+      "tokens": 545,
+      "seconds": 0.8736234000000422
+    },
+    {
+      "design": "rewritten",
+      "task_id": 39,
+      "expected": "free_slots",
+      "expected_arguments": {
+        "days": 3
+      },
+      "selection_correct": true,
+      "arguments_correct": true,
+      "executed": true,
+      "calls": [
+        {
+          "id": "call_rn8kwemg",
+          "function": {
+            "index": 0,
+            "name": "free_slots",
+            "arguments": {
+              "days": 3
+            }
+          }
+        }
+      ],
+      "tokens": 552,
+      "seconds": 0.8710564999998951
+    }
+  ],
+  "limitations": [
+    "Eight simple read tasks repeated five times; low task diversity",
+    "Coarse wrappers advertise explicit argument examples; schema/description differences are part of treatment",
+    "Native selection and actual MCP execution are separate metrics",
+    "No write actions or real account access"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "postgres": true,
+  "redis": true,
+  "arq_separate_process": true,
+  "approval_survives_worker_restart": true,
+  "replay_single_proposal": true,
+  "wallet_unchanged_on_replay": true,
+  "models": "deterministic test doubles",
+  "marketplace": "synthetic local fixture",
+  "source_run": "https://github.com/SaifullahKhanSafi/Gigbid/actions/runs/46005784638",
+  "tested_commit": "6cd7886"
+}

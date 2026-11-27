@@ -60,3 +60,32 @@ The schema fix improved the smallest model from the failed initial run in `model
 ## Unavailable measurements
 
 Official GigSim replies/hires, hidden results, independently human-calibrated judge scores, blind-panel preferences, actual November 2 policy adaptation and public deployment uptime are unavailable. Values remain null. No synthetic proxy is labelled as an official outcome.
+
+## Native function calling and actual MCP execution
+
+Source: [native_tools.json](../evals/results/native_tools.json). Forty tasks per design; eight simple read requests repeated five times. The coarse wrapper has a different operation schema and argument examples. This is a low-diversity controlled probe, not broad tool-use capability.
+
+| Design | Selection | Exact arguments | MCP executed | Mean tokens |
+|---|---:|---:|---:|---:|
+| fine | 1.000 | 1.000 | 1.000 | 436.2 |
+| coarse | 0.375 | 0.375 | 0.375 | 449.5 |
+| rewritten | 1.000 | 1.000 | 1.000 | 552.2 |
+
+## Paired proposal-stage comparison
+
+Source: [proposal_variants.json](../evals/results/proposal_variants.json). Thirty fixed bid-eligible synthetic jobs per variant, balanced across three personas. Retrieval, writer, verifier, one Critic and compliance are measured; no full-graph dispatch. API fee is zero for local models, excluding hardware/electricity. Local client outcomes are uncalibrated and separate from official GigSim. Error counts include model/JSON failures and client failures; a row can have a completed draft but a client-stage error.
+
+| Variant | Drafts / attempted | Errors | Raw rejected / plan | Final rejected / proposal | p95 proposal s | Mean API USD | Local reply rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V0 | 30 / 30 | 1 | 0.7000 | 0.0000 | 8.9951 | 0.0000 | 0.6552 |
+| V1 | 30 / 30 | 2 | 0.9333 | 0.0000 | 4.0138 | 0.0000 | 0.8214 |
+| V2 | 30 / 30 | 5 | 0.7333 | 0.0000 | 5.6256 | 0.0000 | 0.8000 |
+| V3 | 30 / 30 | 1 | 0.8667 | 0.0000 | 6.2984 | 0.0000 | 0.8276 |
+| V4 | 30 / 30 | 1 | 0.6667 | 0.0000 | 5.5199 | 0.0000 | 0.7586 |
+| V8 | 30 / 30 | 2 | 0.8000 | 0.0000 | 4.8993 | 0.0000 | 0.7500 |
+
+Raw rejection is conservative grammar matching, not a human hallucination measure. Local reply rates are conditional on completed client evaluations, not all attempted jobs; inspect the row-level errors. Official outcome and calibrated quality columns remain unavailable until the real services and human ratings exist.
+
+## Container and production services
+
+[production_smoke.json](../evals/results/production_smoke.json) records an actual Docker build and tests with Postgres, Redis and a separate Arq worker. Approval persisted across worker shutdown/restart, and replay created neither a second proposal nor a second wallet debit. Models were explicit test doubles and the marketplace was our synthetic fixture. This does not establish a Render deployment or real-model container latency.

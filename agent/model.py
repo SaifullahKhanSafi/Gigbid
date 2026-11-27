@@ -73,6 +73,8 @@ async def generate(node, data, trace_id, schema=None):
         llm_span.set_attribute("gen_ai.usage.output_tokens", result.get("eval_count", 0))
         llm_span.set_attribute("gigbid.api_cost_usd", result["api_usd"])
         llm_span.set_attribute("gen_ai.provider.name", result["backend"])
+        llm_span.set_attribute("gen_ai.request.model", result["model"])
+        llm_span.set_attribute("model", result["model"])
     try:
         output = json.loads(result["message"]["content"])
     except (json.JSONDecodeError, KeyError) as e:

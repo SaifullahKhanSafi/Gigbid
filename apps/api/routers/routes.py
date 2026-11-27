@@ -364,7 +364,11 @@ def analytics(user: str = Depends(current_user)):
         "proposals_submitted": sum(p["status"] == "submitted" for p in proposals),
         "connects": wallet,
         "p95_seconds": float(np.percentile(times, 95)) if times else None,
-        "api_usd": 0,
+        "api_usd": sum(
+            float(e.get("usage", {}).get("usd", 0) or 0) for r in records for e in r.get("state", {}).get("events", [])
+        )
+        + sum(float(o.get("api_usd", 0) or 0) for o in outcomes),
+        "api_cost_basis": "Recorded successful model-call token estimates at configured rates, plus local-client inference. Not a provider invoice; credits, taxes, tier differences and failed-call billing are excluded.",
         "official_gigsim_reply_rate": None,
         "local_fixture_replies": len(
             [

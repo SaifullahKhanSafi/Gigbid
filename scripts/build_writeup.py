@@ -34,10 +34,15 @@ Deployment exposed another boundary between a working project and a complete ass
 
 The most useful outcome was therefore a change in what counted as progress. A perfect decision table became a reason to inspect label construction. A failed Critic became a visible product state rather than a reason to bypass approval. A weaker retrieval addition stayed in the results instead of being removed from the story. The next experiment should use independent relevance labels and real human proposal judgments, followed by the official simulator when available. Until then, the shipped local system is an inspectable development product with explicit limits. Its strongest claim is that every reported number has a source and every outgoing action has a review boundary, not that a team of agents has already learned how to win freelance work.
 """
+    followup = ROOT / "docs/WRITEUP_FOLLOWUP.md"
+    if followup.exists():
+        text += "\n" + followup.read_text(encoding="utf-8")
     words = len(re.findall(r"\b[\w'-]+\b", text))
     if not 1200 <= words <= 1800:
         raise ValueError(f"Write-up word count outside assignment range: {words}")
     (ROOT / "docs/TECHNICAL_WRITEUP.md").write_text(text, encoding="utf-8")
+    blog = re.sub(r"\]\(\.\./([^)]*)\)", r"](https://github.com/SaifullahKhanSafi/Gigbid/blob/main/\1)", text)
+    (ROOT / "docs/blog.md").write_text("---\nlayout: default\ntitle: What a freelancer copilot taught me about evaluation\npermalink: /writeup/\n---\n\n" + blog, encoding="utf-8")
     (ROOT / "docs/RESUME_BULLETS.md").write_text(
         f"- Built a local LangGraph/MCP freelancer copilot with durable, exact-content approval and idempotent Connects spending, verified by Python contract/integration tests and six browser workflows.\n- Evaluated six RAG variants on 600 synthetic dev jobs; requirement decomposition improved project Recall@5 from {rag['V0']['recall_at_5']:.4f} to {rag['V1']['recall_at_5']:.4f}; documented template bias, failed prompt defenses and missing official outcomes.\n\nSources: evals/results/retrieval.json, delivery.json, python_tests.xml and the Playwright report. These are development metrics, not real marketplace outcomes.\n"
     )
@@ -46,7 +51,7 @@ The most useful outcome was therefore a change in what counted as progress. A pe
             {
                 "word_count": words,
                 "path": "docs/TECHNICAL_WRITEUP.md",
-                "publication_status": "prepared; not published to a blog platform",
+                "publication_status": "Source prepared; verify GitHub Pages deployment separately",
             },
             indent=2,
         )

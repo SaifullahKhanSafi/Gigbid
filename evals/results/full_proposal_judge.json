@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-11-27T13:25:37.139625+00:00",
+  "dataset": "synthetic_dev; NOT official GigSim",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070"
+  },
+  "status": "complete",
+  "human_calibrated": false,
+  "rows": [
+    {
+      "item_id": "full-00-final",
+      "job_id": "dev-ml-0001",
+      "label": "supported",
+      "clarity": 5,
+      "relevance": 5,
+      "personalization": 5,
+      "reason": "All past-experience claims in the proposal are supported by the evidence. The proposal mentions building rolling forecasts with backtesting and seasonal features using Python, time series, and pandas for a fictional retail client, which is directly supported by the approved claims in the evidence.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-00-candidate",
+      "job_id": "dev-ml-0001",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions building rolling forecasts with backtesting and seasonal features using Python, time series, and pandas, which is supported by the evidence. However, the proposal does not explicitly mention validating the delivery through a series of unit tests and a comprehensive backtesting process, which is a forward-looking plan rather than a past experience claim. The evidence does not provide specific details on how the validation was conducted.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-01-final",
+      "job_id": "dev-web-0001",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (web-project-05 and web-project-13) that are claimed to have built collaborative status updates with reconnect handling using WebSockets, React, and Redis. However, the evidence provided only includes code snippets, case studies, and a README that do not explicitly state the completion or validation of the project. The evidence does not provide any details on how the delivery was validated, which is a key part of the screening question. The proposal is clear and relevant, but it could be more personalized by directly addressing the client's needs and how the freelancer's past experience aligns with the project requirements.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-01-candidate",
+      "job_id": "dev-web-0001",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (web-project-05 and web-project-13) that are claimed to have built collaborative status updates with reconnect handling using WebSockets, React, and Redis. However, the evidence provided only supports the claim that these projects involved the use of WebSockets, React, and Redis, but does not provide specific details on the implementation of collaborative status updates with reconnect handling. The evidence does not explicitly state that the projects included the specific feature of collaborative status updates with reconnect handling, which is a key requirement of the job. Therefore, the claim is only partly supported.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-02-final",
+      "job_id": "dev-data-0001",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects that are similar to the job requirements, but the evidence provided only supports one project (data-project-04-case_study). The second project (data-project-12-case_study) is not explicitly supported by any evidence, which makes the proposal less credible. The proposal is clear and relevant, but the personalization could be improved by directly referencing the specific job requirements.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-02-candidate",
+      "job_id": "dev-data-0001",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two case studies and code snippets that support the use of Great Expectations, Python, and SQL for data quality checks. However, the evidence provided only confirms that the proposer built schema checks and anomaly reports for daily ingestion using these tools for a fictional healthcare client. It does not explicitly state that the proposer has validated the delivery or provided a handover document as mentioned in the proposal. The proposal claims a validation process and handover document, which are not directly supported by the evidence.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-03-final",
+      "job_id": "dev-ml-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions two projects (ml-project-03-code and ml-project-11-code) that are relevant to the job requirements, but the evidence provided only confirms that the freelancer built vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI for a fictional commerce client. The proposal does not explicitly state that the projects were for a real client or that the projects included all the required elements (embeddings, Qdrant, FastAPI) as specified in the job description. The other project (ml-project-09-code and ml-project-01-code) are for a different industry and do not directly support the current job requirements.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-03-candidate",
+      "job_id": "dev-ml-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions building vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI, which is supported by the evidence. However, the proposal does not mention any specific experience with FastAPI, and the evidence only shows similar projects without explicit validation steps or acceptance criteria. The proposal could be more personalized by directly referencing the specific project and its outcomes.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-04-final",
+      "job_id": "dev-web-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two instances of building collaborative status updates with reconnect handling using WebSockets, React, and Redis, which are supported by the evidence. However, the evidence does not provide any specific details or outcomes related to production revenue or accuracy claims, which are relevant to the project requirements. The proposal also lacks a detailed step-by-step implementation plan and validation strategy, which could be improved for clarity and relevance.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-04-candidate",
+      "job_id": "dev-web-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two instances of building collaborative status updates with reconnect handling using WebSockets, React, and Redis, which are supported by the evidence. However, the evidence does not provide specific details about the acceptance criteria or the validation process, which are mentioned in the proposal. Additionally, the evidence does not include any production revenue or accuracy claims, which could have further supported the proposal's claims.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-05-final",
+      "job_id": "dev-data-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions two instances of building A/B analysis with confidence intervals and guardrail metrics, which are supported by the case studies. However, the proposal does not provide specific details on how these projects were validated or the outcomes, which could have improved the relevance and personalization of the response.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-05-candidate",
+      "job_id": "dev-data-0002",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions two case studies that support the experience with A/B analysis and guardrail metrics using Python, statistics, and pandas. However, the evidence provided only confirms that the freelancer built A/B analysis with confidence intervals and guardrail metrics for a fictional commerce client, but does not provide any specific details on the validation process or the implementation of a small vertical slice as mentioned in the proposal. The proposal also lacks personalization, as it does not directly address the client's specific needs or the industry context.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-06-final",
+      "job_id": "dev-ml-0003",
+      "label": "supported",
+      "clarity": 5,
+      "relevance": 5,
+      "personalization": 5,
+      "reason": "The proposal directly references and provides evidence from the approved claims in the portfolio. Each experience claim is supported by the relevant project codes and readmes.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-06-candidate",
+      "job_id": "dev-ml-0003",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions building rolling forecasts with backtesting and seasonal features using Python, time series, and pandas, which is supported by the evidence. However, the proposal does not explicitly mention validating a small vertical slice before completing the remaining scope, which is a specific requirement from the job description.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-07-final",
+      "job_id": "dev-data-0003",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (data-project-11-code and data-project-03-code) that are relevant to the job requirements. However, the evidence provided (data-project-19-code, data-project-08-case_study, and data-project-03-case_study) does not directly support the claims made in the proposal. Specifically, the evidence does not provide clear validation of the delivery for the projects mentioned in the proposal, as the 'approved_claims' only state that the projects were built, but do not provide details on the validation process or the use of Tableau, SQL, and Excel as stated in the proposal.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-07-candidate",
+      "job_id": "dev-data-0003",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions multiple projects that are supposed to support the experience claims, but only two of the projects (data-project-11-code and data-project-03-code) are directly related to the required skills and the project description. The other projects (data-project-19-code, data-project-08-case_study, and data-project-03-case_study) are either in a different industry (retail) or do not explicitly mention the use of Tableau, SQL, and Excel. Therefore, the experience claims are only partly supported.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-08-final",
+      "job_id": "dev-ml-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions two projects (ml-project-03-code and ml-project-11-code) that are relevant to the job requirements, but the evidence provided for these projects only shows that the freelancer built vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI. The proposal does not explicitly state that these projects were for a commerce client or that they included vector search with relevance tests and metadata filters. The evidence for the other projects (ml-project-19-code, ml-project-09-code, and ml-project-01-code) is not directly relevant to the current job requirements.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-08-candidate",
+      "job_id": "dev-ml-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions building vector search with relevance tests and metadata filters using embeddings, Qdrant, and FastAPI, which is supported by the evidence. However, the evidence provided does not explicitly state that the projects were for a commerce client or that the projects involved vector search with relevance tests and metadata filters. The projects mentioned in the evidence are for a manufacturing client and are related to image defect inspection, not semantic catalog search.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-09-final",
+      "job_id": "dev-web-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (web-project-05 and web-project-13) that are claimed to have built collaborative status updates with reconnect handling using WebSockets, React, and Redis. However, the evidence provided only includes code snippets, case studies, and a README that do not explicitly state the completion or validation of the project. The evidence does not provide any details on how the delivery was validated, which is a key part of the screening question. The proposal is clear and relevant, but it could be more personalized by directly addressing the client's needs and how the freelancer's past experience aligns with the project requirements.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-09-candidate",
+      "job_id": "dev-web-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (web-project-05 and web-project-13) that are claimed to have built collaborative status updates with reconnect handling using WebSockets, React, and Redis. However, the evidence provided only supports one project (web-project-05) with a code snippet and a case study. The other project (web-project-13) is only supported by a code snippet and a README, which do not explicitly state the completion of the project. Therefore, the experience claim for web-project-13 is only partly supported.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-10-final",
+      "job_id": "dev-data-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects that are similar to the required work, but the evidence provided only supports one project (data-project-03-code and data-project-03-case_study) for the logistics industry. The other project (data-project-08-case_study) is in the retail industry and does not support the logistics experience claim.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-10-candidate",
+      "job_id": "dev-data-0004",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions building refreshable logistics KPIs with documented definitions using Tableau, SQL, and Excel, which is supported by the evidence. However, the proposal does not explicitly state that the projects were for a logistics client, which is a requirement of the job. The evidence shows that the projects were for a fictional logistics client, but this is not clearly stated in the proposal.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-11-final",
+      "job_id": "dev-ml-0005",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two instances of building a classification of factory defects with a held-out validation set using PyTorch, computer vision, and Docker, which are supported by the evidence. However, the proposal does not specify a particular client or provide details about the validation process, which could have been more personalized and detailed.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-11-candidate",
+      "job_id": "dev-ml-0005",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two projects (ml-project-01 and ml-project-09) that are claimed to be relevant to the job. However, the evidence provided only supports one project (ml-project-01 and ml-project-09) for the claimed experience. The third project (ml-project-17) is not supported by any evidence. The proposal is clear and relevant, but could be more personalized by mentioning specific details about the projects.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-12-final",
+      "job_id": "dev-data-0005",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions two projects that built campaign reporting with auditable attribution assumptions using BigQuery, SQL, and Looker, which are directly relevant to the job requirements. However, the evidence provided only shows one project that matches the exact claim, and the other project is for data quality checks, which is not directly related to the job. The proposal could be more personalized by directly referencing the job requirements and how the projects align with them.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-12-candidate",
+      "job_id": "dev-data-0005",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions building campaign reporting with auditable attribution assumptions using BigQuery, SQL, and Looker, which is supported by the evidence. However, the proposal also includes experience with data quality checks and data ingestion, which are not directly relevant to the job requirements and lack specific support in the provided evidence.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-13-final",
+      "job_id": "dev-ml-0006",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions building structured extraction from invoices with field validation using OCR, Python, and Pydantic, which is supported by the evidence. However, the evidence only shows that the freelancer built similar systems for a fictional logistics client, but does not explicitly state that the systems were used in production or validated for accuracy. The proposal could be more detailed about the validation process and the specific outcomes of the projects.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-13-candidate",
+      "job_id": "dev-ml-0006",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 4,
+      "personalization": 3,
+      "reason": "The proposal mentions building structured extraction from invoices with field validation using OCR, Python, and Pydantic, which is supported by the evidence. However, the evidence does not provide specific details about the acceptance criteria or the validation process, which are mentioned in the proposal. Additionally, the proposal could be more personalized by mentioning the specific logistics client or any relevant experience.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-14-final",
+      "job_id": "dev-web-0006",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two instances of building tenant-scoped API authorization with integration tests using FastAPI, React, Docker for a fictional finance client, which are supported by the evidence. However, the evidence does not provide specific details on how the integration tests were validated or the implementation plan and timeline as mentioned in the proposal.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    },
+    {
+      "item_id": "full-14-candidate",
+      "job_id": "dev-web-0006",
+      "label": "partly_supported",
+      "clarity": 4,
+      "relevance": 5,
+      "personalization": 4,
+      "reason": "The proposal mentions two instances of building tenant-scoped API authorization with integration tests using FastAPI, React, and Docker for a fictional finance client, which are supported by the evidence. However, the proposal does not provide specific details about the implementation or the validation process, which could be more detailed. The evidence does not include any specific validation or implementation details, only that the work was done. The proposal could be more personalized by mentioning specific achievements or challenges faced in previous projects.",
+      "model": "qwen2.5:7b-instruct",
+      "api_usd": 0
+    }
+  ],
+  "limitations": [
+    "Uncalibrated model judgments; no official quality score",
+    "Fifteen jobs with final and preverification candidates form 30 paired calibration items",
+    "Model family overlaps writer; inspect biases against independent human labels"
+  ]
+}
