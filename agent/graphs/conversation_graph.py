@@ -4,6 +4,7 @@ from agent.state import ConversationState
 from agent.handoffs import Approval
 from agent.nodes.logic import assess_risk, compliance
 from core.security import token
+from core.telemetry import traced_node
 
 
 def build_conversation_graph(gateway, checkpointer):
@@ -82,10 +83,10 @@ def build_conversation_graph(gateway, checkpointer):
         }
 
     graph = StateGraph(ConversationState)
-    graph.add_node("liaison", liaison)
-    graph.add_node("preview", preview)
-    graph.add_node("approval", approve)
-    graph.add_node("send", send)
+    graph.add_node("liaison", traced_node("liaison", liaison))
+    graph.add_node("preview", traced_node("preview", preview))
+    graph.add_node("approval", traced_node("approval", approve))
+    graph.add_node("send", traced_node("send", send))
     graph.add_edge(START, "liaison")
     graph.add_conditional_edges(
         "liaison", lambda s: "preview" if s["status"] == "awaiting_approval" else END, ["preview", END]

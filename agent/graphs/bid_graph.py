@@ -8,6 +8,7 @@ from agent.model import generate
 from core.security import token
 from core.settings import config
 from rag.verify import verify
+from core.telemetry import traced_node
 
 
 def build_bid_graph(gateway, checkpointer, profile):
@@ -261,7 +262,7 @@ def build_bid_graph(gateway, checkpointer, profile):
         ("approval", approval),
         ("dispatch", dispatch),
     ]:
-        graph.add_node(name, fn)
+        graph.add_node(name, traced_node(name, fn))
     graph.add_edge(START, "scout")
     graph.add_conditional_edges(
         "scout", lambda s: [Send(node, s) for node in ("analyst", "risk", "fit")], ["analyst", "risk", "fit"]

@@ -8,6 +8,10 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
+if os.getenv("QDRANT_HOST") and not os.getenv("QDRANT_URL"):
+    os.environ["QDRANT_URL"] = "http://" + os.environ["QDRANT_HOST"] + ":6333"
+if os.getenv("PHOENIX_HOST") and not os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT"):
+    os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://" + os.environ["PHOENIX_HOST"] + ":6006/v1/traces"
 RUNTIME = Path(os.getenv("GIGBID_RUNTIME", str(ROOT / "runtime"))).resolve()
 RUNTIME.mkdir(parents=True, exist_ok=True)
 

@@ -1,12 +1,11 @@
-# Groq-hosted default. Local Ollama remains the zero-paid-API default outside Render.
-# Review resource charges before applying; no services are created by this file alone.
+# Cloud Groq default with private vector/tracing services. Review all charges before applying.
 services:
 - type: web
   name: gigbid-web
   runtime: docker
   dockerfilePath: ./infra/docker/app.Dockerfile
   healthCheckPath: /api/health
-  plan: starter
+  plan: standard
   envVars:
   - fromGroup: gigbid-common
   - key: DATABASE_URL
@@ -32,13 +31,23 @@ services:
     sync: false
   - key: REVIEWER_PASSWORD
     sync: false
+  - key: QDRANT_HOST
+    fromService:
+      type: pserv
+      name: gigbid-vector
+      property: host
+  - key: PHOENIX_HOST
+    fromService:
+      type: pserv
+      name: gigbid-traces
+      property: host
   dockerCommand: python -m scripts.serve
 - type: worker
   name: gigbid-worker
   runtime: docker
   dockerfilePath: ./infra/docker/app.Dockerfile
   dockerCommand: arq worker.settings.WorkerSettings
-  plan: starter
+  plan: standard
   envVars:
   - fromGroup: gigbid-common
   - key: DATABASE_URL
@@ -69,10 +78,43 @@ services:
       name: gigbid-web
       type: web
       envVarKey: GROQ_API_KEY
+  - key: QDRANT_HOST
+    fromService:
+      type: pserv
+      name: gigbid-vector
+      property: host
+  - key: PHOENIX_HOST
+    fromService:
+      type: pserv
+      name: gigbid-traces
+      property: host
 - type: keyvalue
   name: gigbid-queue
   plan: starter
   ipAllowList: []
+- type: pserv
+  name: gigbid-vector
+  runtime: image
+  image:
+    url: qdrant/qdrant:v1.16.0
+  plan: starter
+  disk:
+    name: vectors
+    mountPath: /qdrant/storage
+    sizeGB: 10
+- type: pserv
+  name: gigbid-traces
+  runtime: image
+  image:
+    url: arizephoenix/phoenix:version-12.13.0
+  plan: standard
+  envVars:
+  - key: PHOENIX_WORKING_DIR
+    value: /var/phoenix
+  disk:
+    name: traces
+    mountPath: /var/phoenix
+    sizeGB: 10
 databases:
 - name: gigbid-db
   plan: basic-256mb

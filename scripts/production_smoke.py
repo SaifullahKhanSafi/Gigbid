@@ -78,6 +78,24 @@ def main():
             time.sleep(8)
             assert db.get(user, "wallet", "balance") == wallet_before
             assert len(db.scan(user, "proposal")) == 1
+            from qdrant_client import QdrantClient
+
+            vector = QdrantClient(url=os.environ["QDRANT_URL"])
+            collections = vector.get_collections().collections
+            assert collections and any(vector.count(c.name).count > 0 for c in collections)
+            from core.telemetry import provider, span
+            from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExportResult
+            from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+            from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+
+            probe = InMemorySpanExporter()
+            provider.add_span_processor(SimpleSpanProcessor(probe))
+            with span("production-collector-probe", run_id):
+                pass
+            sent = OTLPSpanExporter(endpoint=os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"]).export(
+                probe.get_finished_spans()
+            )
+            assert sent == SpanExportResult.SUCCESS, "Collector did not accept the actual OTLP span"
             report = {
                 "postgres": True,
                 "redis": True,
@@ -85,6 +103,8 @@ def main():
                 "approval_survives_worker_restart": True,
                 "replay_single_proposal": True,
                 "wallet_unchanged_on_replay": True,
+                "networked_qdrant_has_evidence": True,
+                "phoenix_otlp_export_accepted": True,
                 "models": "deterministic test doubles",
                 "marketplace": "synthetic local fixture",
             }
