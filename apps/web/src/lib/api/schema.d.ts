@@ -278,6 +278,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/portfolio/github": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Github Import */
+        post: operations["github_import_api_portfolio_github_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/portfolio/upload": {
         parameters: {
             query?: never;
@@ -464,6 +481,28 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** GitHubImport */
+        GitHubImport: {
+            /** Owner */
+            owner: string;
+            /** Repo */
+            repo: string;
+            /** Paths */
+            paths: string[];
+            /**
+             * Access Token
+             * Format: password
+             */
+            access_token: string;
+            /** Skills */
+            skills?: string[];
+            /**
+             * Kind
+             * @default readme
+             * @enum {string}
+             */
+            kind: "readme" | "code";
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1132,6 +1171,39 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    github_import_api_portfolio_github_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GitHubImport"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

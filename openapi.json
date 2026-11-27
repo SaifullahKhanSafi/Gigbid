@@ -705,6 +705,47 @@
         }
       }
     },
+    "/api/portfolio/github": {
+      "post": {
+        "summary": "Github Import",
+        "operationId": "github_import_api_portfolio_github_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GitHubImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/portfolio/upload": {
       "post": {
         "summary": "Upload",
@@ -1040,6 +1081,67 @@
           "password"
         ],
         "title": "Credentials"
+      },
+      "GitHubImport": {
+        "properties": {
+          "owner": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9-]+$",
+            "title": "Owner"
+          },
+          "repo": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "title": "Repo"
+          },
+          "paths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Paths"
+          },
+          "access_token": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 20,
+            "format": "password",
+            "title": "Access Token",
+            "writeOnly": true
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Skills"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "readme",
+              "code"
+            ],
+            "title": "Kind",
+            "default": "readme"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "owner",
+          "repo",
+          "paths",
+          "access_token"
+        ],
+        "title": "GitHubImport"
       },
       "HTTPValidationError": {
         "properties": {

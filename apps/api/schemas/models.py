@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict, model_validator
+from pydantic import BaseModel, Field, ConfigDict, model_validator, SecretStr
 
 
 class Credentials(BaseModel):
@@ -11,6 +11,16 @@ class Session(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user_id: str
+
+
+class GitHubImport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    owner: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9-]+$")
+    repo: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_.-]+$")
+    paths: list[str] = Field(min_length=1, max_length=30)
+    access_token: SecretStr = Field(min_length=20, max_length=1000)
+    skills: list[str] = Field(default_factory=list, max_length=30)
+    kind: Literal["readme", "code"] = "readme"
 
 
 class Profile(BaseModel):

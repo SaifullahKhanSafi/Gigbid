@@ -55,6 +55,9 @@ def mask(value):
     if isinstance(value, list):
         return [mask(v) for v in value]
     if isinstance(value, str):
+        value = re.sub(
+            r"(?:gsk_[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|sk-proj-[A-Za-z0-9_-]{30,})", "[API_KEY]", value
+        )
         value = re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", "[EMAIL]", value)
         value = re.sub(r"(?<!\w)(?:\+?\d[\d ()-]{7,}\d)(?!\w)", "[PHONE_OR_ACCOUNT]", value)
         return value

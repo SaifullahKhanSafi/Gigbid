@@ -18,6 +18,7 @@ from apps.api.schemas.models import (
     RunList,
     JobList,
     Health,
+    GitHubImport,
 )
 from agent.handoffs import Approval
 from apps.api.service import create_run
@@ -251,6 +252,54 @@ def remove_evidence(id: str, user: str = Depends(current_user)):
     db.delete(user, "evidence", id)
     reindex(user)
     return {"deleted": id}
+
+
+@router.post("/portfolio/github")
+async def github_import(body: GitHubImport, user: str = Depends(current_user)):
+    import asyncio
+    from datetime import datetime, timezone
+    from rag.ingest.github_mcp import ingest_repository
+
+    profile = db.get(user, "settings", "profile") or {}
+    if profile.get("persona") != "own":
+        raise HTTPException(409, "Save Own portfolio mode before importing your repository")
+    if any(
+        not p or len(p) > 500 or p.startswith(("/", "\\")) or ".." in p.replace("\\", "/").split("/")
+        for p in body.paths
+    ):
+        raise HTTPException(422, "Select relative repository file paths")
+    metadata = {
+        "persona": "own",
+        "type": body.kind,
+        "project": body.owner + "/" + body.repo,
+        "skills": body.skills,
+        "date": datetime.now(timezone.utc).date().isoformat(),
+        "industry": "general",
+        "outcome": "",
+    }
+    try:
+        items = await asyncio.wait_for(
+            ingest_repository(
+                user, body.owner, body.repo, body.paths, metadata, access_token=body.access_token.get_secret_value()
+            ),
+            timeout=90,
+        )
+    except Exception:
+        raise HTTPException(502, "GitHub MCP import failed; verify read access and selected text-file paths") from None
+    db.audit(
+        user,
+        "github-import",
+        {
+            "operation": "repository_import",
+            "owner": body.owner,
+            "repo": body.repo,
+            "item_ids": [x["id"] for x in items],
+        },
+    )
+    return {
+        "imported": len(items),
+        "items": [{"id": x["id"], "source": x["source"], "title": x["title"]} for x in items],
+    }
 
 
 @router.post("/portfolio/upload")

@@ -1253,6 +1253,11 @@ function SettingsPage({ onboarding = false }: { onboarding?: boolean }) {
     [errorLocal, setError] = useState("");
   const [uploadSkills, setUploadSkills] = useState("");
   const [uploadKind, setUploadKind] = useState("case_study");
+  const [githubOwner, setGithubOwner] = useState("");
+  const [githubRepo, setGithubRepo] = useState("");
+  const [githubPaths, setGithubPaths] = useState("README.md");
+  const [githubToken, setGithubToken] = useState("");
+  const [githubBusy, setGithubBusy] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
     if (data) setForm(data);
@@ -1441,6 +1446,86 @@ function SettingsPage({ onboarding = false }: { onboarding?: boolean }) {
                 Official GigSim service details and real account authorization
                 have not been supplied. Local mode is ready to use.
               </p>
+            </section>
+            <section className="panel">
+              <h2>Import selected GitHub files</h2>
+              <p className="muted">
+                Use Own portfolio mode and a token with access only to the
+                repositories you select. The token is used for this import and
+                is not stored.
+              </p>
+              <label>
+                Repository owner
+                <input
+                  value={githubOwner}
+                  onChange={(e) => setGithubOwner(e.target.value)}
+                />
+              </label>
+              <label>
+                Repository name
+                <input
+                  value={githubRepo}
+                  onChange={(e) => setGithubRepo(e.target.value)}
+                />
+              </label>
+              <label>
+                File paths, one per line
+                <textarea
+                  value={githubPaths}
+                  onChange={(e) => setGithubPaths(e.target.value)}
+                />
+              </label>
+              <label>
+                GitHub read token
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={githubToken}
+                  onChange={(e) => setGithubToken(e.target.value)}
+                />
+              </label>
+              <button
+                className="secondary"
+                disabled={
+                  githubBusy || !githubToken || !githubOwner || !githubRepo
+                }
+                onClick={async () => {
+                  setGithubBusy(true);
+                  setError("");
+                  try {
+                    const result = await api<Data>(
+                      "/portfolio/github",
+                      "POST",
+                      {
+                        owner: githubOwner,
+                        repo: githubRepo,
+                        paths: githubPaths
+                          .split(/\r?\n/)
+                          .map((x) => x.trim())
+                          .filter(Boolean),
+                        access_token: githubToken,
+                        skills: uploadSkills
+                          .split(",")
+                          .map((x) => x.trim())
+                          .filter(Boolean),
+                        kind: uploadKind === "code" ? "code" : "readme",
+                      },
+                    );
+                    setNotice(
+                      `${result.imported} repository files imported through official GitHub MCP.`,
+                    );
+                  } catch (err) {
+                    setError(String(err));
+                  } finally {
+                    setGithubToken("");
+                    setGithubBusy(false);
+                  }
+                }}
+              >
+                {githubBusy
+                  ? "Importing selected files..."
+                  : "Import repository evidence"}
+              </button>
             </section>
             <section className="panel">
               <h2>Add portfolio evidence</h2>
