@@ -42,7 +42,7 @@ Live adapters and SDK OAuth plumbing fail closed until official schemas, mapping
 
 ## Measured results
 
-Final local validation: **28 Python tests and six browser flows passed**, with successful frontend build, lint, dependency-lock and Compose syntax checks. Container startup and live account integrations remain unverified. [Validation details](docs/FINAL_VALIDATION.md) · [Published deliverables](docs/PUBLIC_LINKS.md).
+Latest local validation (November 27): **29 Python tests and six browser flows passed**, with successful frontend build, formatting, lint and Compose syntax checks. The dependency lock passed the original delivery check. Container startup and live account integrations remain unverified. [Validation details](docs/FINAL_VALIDATION.md) · [Published deliverables](docs/PUBLIC_LINKS.md).
 
 | Retriever | Recall@5 | nDCG@10 | p95 seconds |
 |---|---:|---:|---:|

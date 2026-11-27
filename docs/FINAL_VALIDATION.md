@@ -1,6 +1,8 @@
 # Final validation — November 16, 2026
 
-Executed against the final local source:
+November 27 follow-up: 29 Python tests, six browser flows, production build, formatting, lint, compile checks and the 30-job decision/claim gate passed. Compose configuration parsed successfully; the Docker daemon remains unavailable. See [the assignment audit](ASSIGNMENT_AUDIT.md) and `evals/results/assignment_audit_validation.json`. The original November 16 evidence below is retained as historical context.
+
+Executed against the November 16 source:
 
 | Check | Result |
 |---|---|
