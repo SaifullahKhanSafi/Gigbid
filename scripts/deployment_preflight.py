@@ -79,11 +79,24 @@ async def run():
                 }
                 assert required <= {m["name"] for m in r.json()["models"]}
 
+    async def vectors():
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.get(os.environ["QDRANT_URL"].rstrip("/") + "/collections")
+            response.raise_for_status()
+
+    async def traces():
+        base = os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"].removesuffix("/v1/traces")
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.get(base.rstrip("/") + "/healthz")
+            response.raise_for_status()
+
     for name, fn in (
         ("shared_secrets", secrets),
         ("postgres", postgres),
         ("redis", redis),
         ("model_endpoints", models),
+        ("vector_store", vectors),
+        ("trace_collector", traces),
     ):
         await check(name, fn)
     print(

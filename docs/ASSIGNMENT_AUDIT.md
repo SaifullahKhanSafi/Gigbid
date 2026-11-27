@@ -1,4 +1,4 @@
-# Assignment audit — November 27, 2026
+# Assignment audit â€” November 27, 2026
 
 The supplied 14-page AI-4016 assignment PDF is the requirement source. Its instructions are treated as assignment specifications; the user's request authorizes reviewing and repairing this project and publishing it to `SaifullahKhanSafi/Gigbid`. The configured local `origin` points to `Gigbid-AI-Simulator`; publication for this review explicitly targets the requested `Gigbid` URL without changing origin.
 
@@ -18,19 +18,19 @@ The supplied 14-page AI-4016 assignment PDF is the requirement source. Its instr
 - Reject virtual environments, runtime files and node_modules in the Git index through the repository guard. No local virtual environment is published.
 - Add measured architecture results and explicit missing-metric boundaries to README; update traceability.
 
-## Remaining requirements requiring external inputs or additional studies
+## Remaining requirements and resolved follow-ups
 
 | Requirement | Remaining work |
 |---|---|
 | Official GigSim | Obtain instructor URL, token, route specification, personas, dev labels and November 2 policy update; run the official contracts/outcomes. Current substitutes remain synthetic. |
-| Live Upwork and GitHub MCP | Complete owner account authorization and validate real advertised schemas. Mock adapter tests are not proof of a real connection. |
-| Calibrated quality judge | At least 30 independently human-labelled items, actual judge labels, Cohen's kappa, and disagreement inspection. Existing model-plan sheets are preparation; full-proposal calibration is still required. |
+| Live Upwork and GitHub MCP | Official GitHub MCP read and actual resource ingestion are now verified against the selected repository; Upwork owner authorization and live tool-schema mapping still need a real account. |
+| Calibrated quality judge | At least 30 independently human-labelled items, actual judge labels, Cohen's kappa, and disagreement inspection. Full-proposal review items and 30 automated judge labels now exist; actual independent human CSVs are awaited. |
 | Blind panel | Independent classmates must rate anonymized complete proposals; no model-generated human labels. |
-| R&D A | Existing 40-task study measures JSON tool selection. Execute a native tool-call comparison if claiming fully demonstrated tool behavior. |
-| R&D B results table | Per-variant full proposal unsupported claims, calibrated judge, official fixed-set replies/hires, proposal cost/latency and outcome-aware ablations remain incomplete. Retrieval metrics alone do not establish these. |
-| Deployment | Verify actual Docker startup and Postgres/Redis recovery, deploy a public app with a reviewer persona, and provide hosted tracing. Compose syntax alone is insufficient. |
-| Published artifacts | GitHub hosts the article, demo, MCP instructions and JSON traces. A personal-blog/LinkedIn/Medium article and hosted Phoenix views are not established by these links. |
+| R&D A | Native calls and actual MCP execution now measured on 40 tasks per design (fine/coarse/rewritten). Eight repeated read requests limit task diversity. |
+| R&D B results table | 180 proposal-stage drafts across all six variants now include verifier rejection, latency, tokens, API fees and synthetic client outcomes. Actual calibrated quality and official outcomes remain unavailable; production dispatch/host latency is a separate measure. |
+| Deployment | Actual image build, Postgres/Redis/Arq, queued approval across worker restart and replay checks passed in GitHub CI. Networked Qdrant evidence and real Phoenix OTLP export also passed container CI. The public Render app and hosted tracing still require deployment. |
+| Published artifacts | GitHub hosts the article, demo, MCP instructions and JSON traces. The personal technical article is now published at https://saifullahkhansafi.github.io/Gigbid/writeup/; hosted Phoenix views remain unavailable. |
 | Hidden test | Only instructor-provided hidden execution can supply results. Never tune on or fabricate them. |
 | Deadline/viva | Original deadline was November 12, 2026. Subsequent work is not an on-time submission; TA acceptance and the student's ability to explain the implementation remain necessary. |
 
-Local validation: 29 Python tests, six browser flows, frontend production build, formatting and lint passed. The 30-job decision/claim smoke passed. Remote outcomes are verified directly on the final GitHub commit rather than inferred from local tests. Run links are recorded in `evals/results/ci_audit.json` when available.
+Local validation: 42 Python tests, six browser flows, frontend production build, formatting and lint passed. The 30-job decision/claim smoke passed. Remote outcomes are verified directly on the final GitHub commit rather than inferred from local tests. Run links are recorded in `evals/results/ci_audit.json` when available.

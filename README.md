@@ -6,7 +6,7 @@
 
 GigBid is a React/TypeScript and FastAPI freelancer copilot with a handwritten LangGraph workflow, portfolio evidence retrieval, authenticated MCP tools and durable human approvals. It runs on local open models without a paid API.
 
-**Current access:** local app at <http://127.0.0.1:8000>. Public deployment is not yet configured. Private local reviewer credentials are in `runtime/reviewer-login.txt`, excluded from Git. See [completion status](docs/STATUS.md) before treating this as a final submission.
+**Current access:** local app at <http://127.0.0.1:8000>. The public application has not been deployed to Render; [manual deployment with Groq](docs/RENDER_MANUAL.md) is prepared. The [technical article](https://saifullahkhansafi.github.io/Gigbid/writeup/) is published separately. Private local reviewer credentials are in `runtime/reviewer-login.txt`, excluded from Git. See [completion status](docs/STATUS.md) before treating this as a final submission.
 
 ![Bid workflow](docs/images/bid_graph.png)
 
@@ -26,7 +26,7 @@ For a fresh machine, install Python 3.12 and Node 22, create a virtual environme
 docker compose --env-file .env -f infra/docker-compose.yml up --build
 ```
 
-Compose is supplied for Postgres, Redis, Qdrant, Ollama, Phoenix, web/API, worker, MCP services and an explicitly labelled local simulator fixture. A working Docker daemon is required. Container startup has not been validated on this machine because the Docker engine is unavailable.
+Compose is supplied for Postgres, Redis, Qdrant, Ollama, Phoenix, web/API, worker, MCP services and an explicitly labelled local simulator fixture. A working Docker daemon is required. The local Docker engine is unavailable; GitHub CI built the actual image and passed Postgres/Redis/Arq approval/replay tests. See evals/results/production_smoke.json.
 
 ## What is implemented
 
@@ -42,7 +42,7 @@ Live adapters and SDK OAuth plumbing fail closed until official schemas, mapping
 
 ## Measured results
 
-Latest local validation (November 27): **29 Python tests and six browser flows passed**, with successful frontend build, formatting, lint and Compose syntax checks. The dependency lock passed the original delivery check. Container startup and live account integrations remain unverified. [Validation details](docs/FINAL_VALIDATION.md) · [Published deliverables](docs/PUBLIC_LINKS.md).
+Latest local validation (November 27): **42 Python tests and six browser flows passed**, with successful frontend build, formatting, lint and Compose syntax checks. The dependency lock passed the original delivery check. Actual Docker build and Postgres/Redis/Arq restart/replay checks passed on GitHub. Render and live account integrations remain unverified. [Validation details](docs/FINAL_VALIDATION.md) Ã‚Â· [Published deliverables](docs/PUBLIC_LINKS.md).
 
 | Retriever | Recall@5 | nDCG@10 | p95 seconds |
 |---|---:|---:|---:|
@@ -63,7 +63,14 @@ These 600-job measurements use synthetic relevance labels and cached queries. Th
 
 Source: [architectures.json](evals/results/architectures.json), uniform 1.5B profile. Synthetic gold overlaps handwritten decision rules. The handwritten run ended in nine skips and 41 needs-attention states, so perfect decision accuracy does not establish usable draft quality. This differs from the later routed-model smoke.
 
-The required per-variant calibrated judge, official GigSim reply rate, unsupported claims per deployed proposal and full proposal latency/cost comparison remains incomplete. Retrieval timing above measures retrieval only. Missing measurements are not inferred from other experiments. [Detailed requirement audit](docs/ASSIGNMENT_AUDIT.md).
+| Proposal-stage variant | Recall@5 | nDCG@10 | Verifier-rejected / final proposal | Calibrated judge | Official GigSim reply | p95 draft s | Mean API USD |
+|---|---:|---:|---:|---|---|---:|---:|
+| V0 | 0.9595 | 0.9714 | 0.0000 | Pending human labels | Unavailable | 9.00 | 0.0000 |
+| V1 selected | 0.9794 | 0.9913 | 0.0000 | Pending human labels | Unavailable | 4.01 | 0.0000 |
+
+Sources: [retrieval.json](evals/results/retrieval.json) (600 synthetic jobs) and [proposal_variants.json](evals/results/proposal_variants.json) (30 eligible jobs per variant). Draft timing excludes dispatch and client judgment. Fixed ordering/cache/concurrent activity limits speed conclusions. Verifier rejection is not a human truth metric. Local API fees exclude hardware/electricity.
+
+The paired six-variant proposal-stage comparison now contains 180 drafts, before/after verifier rejection, latency, tokens, API fees and separately labelled local-client outcomes. It excludes dispatch and is not full hosted-product latency. Human-calibrated scores and official GigSim outcomes remain unavailable. See [executed results](docs/RESULTS.md). [Detailed requirement audit](docs/ASSIGNMENT_AUDIT.md).
 
 Three published sanitized trace exports: [proposal](docs/traces/demo-1.json), [second persona](docs/traces/demo-2.json), [conversation](docs/traces/demo-3.json). These are JSON exports, not hosted Phoenix trace views.
 
@@ -86,6 +93,8 @@ cd apps/web && npm run test:e2e
 
 Browser report: `apps/web/playwright-report/index.html`. Open `/runs` to inspect saved node events and tenant-scoped tool audit. Public Phoenix trace links require a deployed tracing service; none are fabricated here.
 
-[Pipeline](docs/PIPELINE.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data and licenses](docs/DATA_CARD.md) · [Tools](docs/TOOLS.md) · [AI usage](docs/AI_USAGE.md) · [Viva guide](docs/VIVA.md).
+[Pipeline](docs/PIPELINE.md) Ã‚Â· [Requirements](docs/REQUIREMENTS.md) Ã‚Â· [Architecture](docs/ARCHITECTURE.md) Ã‚Â· [Data and licenses](docs/DATA_CARD.md) Ã‚Â· [Tools](docs/TOOLS.md) Ã‚Â· [AI usage](docs/AI_USAGE.md) Ã‚Â· [Viva guide](docs/VIVA.md).
 
 This code is MIT licensed. Third-party data/models retain their own licenses. The assignment's original deadline precedes this work; no commit history or timestamps are backdated.
+
+Optional Groq-only and hybrid inference are supported without changing the local Ollama default. The provider key stays server-side; JSON schemas and token-price estimates are checked. [Human evaluation instructions](evals/datasets/FULL_REVIEW_INSTRUCTIONS.md) ? [Offline full-proposal review](evals/datasets/full_review/review.html) ? [TA asset request](docs/TA_ASSETS_REQUEST.md).

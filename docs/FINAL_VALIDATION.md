@@ -1,6 +1,6 @@
-# Final validation — November 16, 2026
+# Final validation â€” November 16, 2026
 
-November 27 follow-up: 29 Python tests, six browser flows, production build, formatting, lint, compile checks and the 30-job decision/claim gate passed. Compose configuration parsed successfully; the Docker daemon remains unavailable. See [the assignment audit](ASSIGNMENT_AUDIT.md) and `evals/results/assignment_audit_validation.json`. The original November 16 evidence below is retained as historical context.
+November 27 follow-up: 42 Python tests, six browser flows, production build, formatting, lint, compile checks and the 30-job decision/claim gate passed. Compose configuration parsed successfully; the Docker daemon remains unavailable. See [the assignment audit](ASSIGNMENT_AUDIT.md) and `evals/results/assignment_audit_validation.json`. The original November 16 evidence below is retained as historical context.
 
 Executed against the November 16 source:
 
@@ -25,3 +25,5 @@ Own-portfolio mode excludes the fictional corpus and disables the fictional agen
 The MP4 documents an earlier local build using real proposal models and explicitly labelled fixture client replies. Current production local mode uses queued LLM clients. Neither constitutes official GigSim evaluation.
 
 Remaining externally dependent requirements are listed in [STATUS](STATUS.md). Official test assets, human ratings and account/service publication must not be fabricated.
+
+Further November 27 evidence: production_smoke.json records actual Docker/Postgres/Redis/Arq execution in GitHub Actions. The official Render Blueprint schema validates. Native MCP and proposal-stage studies are complete. The offline human-review UI was browser-tested without entering ratings; human CSVs and actual Groq-account inference remain pending.

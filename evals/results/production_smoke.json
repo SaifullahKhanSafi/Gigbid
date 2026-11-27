@@ -5,8 +5,10 @@
   "approval_survives_worker_restart": true,
   "replay_single_proposal": true,
   "wallet_unchanged_on_replay": true,
+  "networked_qdrant_has_evidence": true,
+  "phoenix_otlp_export_accepted": true,
   "models": "deterministic test doubles",
   "marketplace": "synthetic local fixture",
-  "source_run": "https://github.com/SaifullahKhanSafi/Gigbid/actions/runs/46005784638",
-  "tested_commit": "6cd7886"
+  "source_run": "https://github.com/SaifullahKhanSafi/Gigbid/actions/runs/46009316638",
+  "tested_commit": "179b145"
 }

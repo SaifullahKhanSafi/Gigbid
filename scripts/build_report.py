@@ -246,10 +246,15 @@ def build():
         [110, 365],
     )
     p(
-        "HTTP bearer authentication resolves the tenant. A separate signed grant binds each real write to user-approved action/content. Stable idempotency keys reject content conflicts; proposal, receipt and fictional Connects debit commit together. Timeouts/backoff are bounded. OAuth tokens are encrypted per tenant. Upwork/GitHub integrations remain fail-closed until account authorization and advertised tool mappings are verified."
+        "HTTP bearer authentication resolves the tenant. A separate signed grant binds each real write to user-approved action/content. Stable idempotency keys reject content conflicts; proposal, receipt and fictional Connects debit commit together. Timeouts/backoff are bounded. OAuth tokens are encrypted per tenant. Upwork remains fail-closed until account authorization and tool mappings are verified. The official GitHub MCP README read and actual file ingestion are now verified."
+    )
+    p(
+        "The native follow-up used actual Ollama function calls followed by read-only MCP execution: fine and rewritten "
+        "designs each achieved 40/40 exact arguments and successful calls; coarse achieved 15/40. Eight requests were repeated "
+        "five times, and wrapper schemas differ. This closes native execution coverage without proving general tool competence."
     )
     source(
-        "tools.json; tests/contract/tool_schemas.json; declared_output_schemas.json; docs/TOOLS.md; MCP Inspector captures"
+        "native_tools.json; tools.json; tests/contract/tool_schemas.json; declared_output_schemas.json; Inspector captures"
     )
     nextpage()
 
@@ -426,10 +431,10 @@ def build():
         "Executed checks include Python unit/integration/contract tests, durable approval/replay, unauthenticated-write rejection, tenant isolation, memory promotion, vector scoping, six browser flows, frontend build and Compose syntax validation. Browser tests explicitly use deterministic model doubles; the recorded local demo separately exercises real open models. Actual counts and exit status are saved in delivery.json and the test reports."
     )
     p(
-        "The local application is usable at port 8000, with private reviewer credentials excluded from Git. Docker Compose and a Render reference Blueprint are prepared. The Docker engine was unavailable, so container startup/Postgres/Redis/Phoenix operation is not verified. Render requires persistent storage and a reachable open-model endpoint; free ephemeral/sleeping services do not establish reliable reviewer availability."
+        "The local application is usable at port 8000, with private reviewer credentials excluded from Git. Docker Compose and a Render reference Blueprint are prepared. The local Docker engine was unavailable. GitHub CI subsequently built the image and tested Postgres/Redis recovery; hosted Phoenix remains unverified. Render requires persistent storage and a reachable open-model endpoint; free ephemeral/sleeping services do not establish reliable reviewer availability."
     )
     p(
-        "<b>Still required for a complete submission:</b> official GigSim assets/contract and outcomes; actual Upwork/GitHub account verification; independent human calibration and blind ratings; official policy adaptation; and public deployment with reviewer access. The write-up, video, MCP installation guide and sanitized JSON traces are published on GitHub (docs/PUBLIC_LINKS.md); hosted MCP/Phoenix endpoints are not deployed. Human review sheets are intentionally blank. The student must review and explain the code in the viva."
+        "<b>Still required for a complete submission:</b> official GigSim assets/contract and outcomes; actual Upwork account verification; independent human calibration and blind ratings; official policy adaptation; and public deployment with reviewer access. The write-up, video, MCP installation guide and sanitized JSON traces are published on GitHub (docs/PUBLIC_LINKS.md); hosted MCP/Phoenix endpoints are not deployed. Human review sheets are intentionally blank. The student must review and explain the code in the viva."
     )
     p(
         "AI assistance and corrected mistakes are disclosed in docs/AI_USAGE.md. Original code is MIT licensed; datasets/models retain their own terms. The submission checklist keeps unexecuted work visible. No hidden test data, real client messages or account tokens enter the public source."
@@ -438,7 +443,7 @@ def build():
         "delivery.json; python_tests.xml; Playwright report; agent/config.yaml; docs/STATUS.md; docs/SUBMISSION_CHECKLIST.md; docs/AI_USAGE.md"
     )
     nextpage()
-    heading(10, "Final product check and local client study")
+    heading(10, "Proposal-stage comparison and delivery readiness")
     product = data("product_open_profile").get("summary", {})
     p(
         "The final open profile uses a 1.5B Analyst and 7B Writer/Critic. On 30 fixed synthetic development jobs, "
@@ -446,46 +451,48 @@ def build():
         + " were observed. All 27 eligible drafts reached human approval; none were submitted in this smoke experiment. "
         "This is a separate product check, not a controlled rerun of the uniform-model architecture comparison."
     )
-    clients = data("local_client_outcomes").get("summary", {})
+    comparison = data("proposal_variants").get("summary", {})
     table(
         [
-            ["Local client strategy", "Jobs", "Reply or later", "Hired", "Errors"],
+            ["Variant", "Attempts", "Client errors", "p95 draft s", "Local reply"],
             *[
-                [name, s["n"], f"{s['reply_or_later_rate']:.1%}", f"{s['hire_rate']:.1%}", f"{s['error_rate']:.1%}"]
-                for name, s in clients.items()
+                [v, r["n"], r["errors"], f"{r['p95_proposal_seconds']:.2f}", f"{r['local_reply_rate']:.1%}"]
+                for v, r in comparison.items()
             ],
         ],
-        [155, 55, 95, 80, 90],
+        [80, 80, 95, 110, 110],
     )
     p(
-        "These independently authored synthetic clients use hidden preferences and an open model, not official GigSim. "
-        "Both strategies use the same job prices. Evidence-grounded proposals received more replies, but did not improve hires. "
-        "The judge shares the writer model family and is not human calibrated. One generic judgment credited experience absent "
-        "from its proposal, illustrating evaluator bias. These exploratory rates must not be reported as real marketplace performance."
+        "All 180 proposal-stage attempts produced drafts with zero verifier-rejected statements after filtering. "
+        "This is exact-fact grammar checking, not human truth labels. Client JSON failures remain counted; reply rates "
+        "condition on successful client evaluations. Official GigSim rates and calibrated quality scores remain unavailable. "
+        "The study measures retrieval, writer, verifier, one Critic and compliance without graph dispatch. Fixed variant "
+        "order, warmed caches and concurrent GPU work limit causal timing comparisons. Local API fees were zero, excluding hardware."
     )
     p(
-        "The running local marketplace now queues durable synthetic client evaluations after approved sends, with bounded retries. "
-        "Tests and the recorded demo use explicit fixture clients. Live Upwork calls are restricted to configured draft-only tools; "
-        "actual platform confirmation remains required. Account authorization has not been exercised."
+        "Thirty full-proposal calibration items (15 paired jobs) and 15 blinded V0/V1 pairs are available in the offline review page. "
+        "The automated judge labelled two supported and 28 partly supported; those uncalibrated judgments are not human ratings. "
+        "Actual student/classmate CSVs are pending. The earlier generic-versus-grounded client study improved replies but not hires."
     )
-    p(
-        "Own-portfolio mode starts without fictional experience. Users can upload their own cases or proposals with skill metadata; "
-        "repeat uploads have stable IDs. It cannot be combined with the fictional agency. Final tests also cover crash-after-commit "
-        "replay, removed evidence at dispatch, and live-feed adapter routing."
-    )
-    source("product_open_profile.json; local_client_outcomes.json; python-tests.xml; docs/FINAL_VALIDATION.md")
     audit = data("assignment_audit_validation")
     p(
-        "<b>November 27 audit:</b> "
+        "<b>Delivery audit:</b> "
         + str(audit.get("python_tests", "unavailable"))
-        + " Python tests and "
-        + str(audit.get("browser_tests", "unavailable"))
-        + " browser flows passed locally. Workspace holds now save receipts atomically and reject concurrent duplicate slots. "
-        "CI pins Ubuntu 24.04 after the pinned Playwright installer failed on Ubuntu 26.04. A 30-job claim challenge checks "
-        "both fabrication removal and supported-sentence retention. Remaining research and external requirements are listed "
-        "in docs/ASSIGNMENT_AUDIT.md; CI success does not establish full assignment completion."
+        + " Python tests and six browser flows passed. "
+        "CI built the actual production image and tested PostgreSQL, Redis, Arq, approval across worker restart and replay "
+        "without another proposal or Connects debit. Networked Qdrant held evidence and Phoenix accepted OTLP spans. Tests use model doubles. Render's Blueprint validates "
+        "against its official schema, but no public Render application or hosted Phoenix view exists yet."
     )
-    source("assignment_audit_validation.json; smoke_claims.json; docs/ASSIGNMENT_AUDIT.md; GitHub Actions run history")
+    p(
+        "Groq-only and hybrid routing are explicit options; local Ollama remains the default. Schema-validated cloud responses "
+        "carry token-price cost estimates. Groq account inference is mock-tested, not verified with a real key. Credentials are "
+        "never committed. The reviewer entrypoint honors PORT and seeds a private account. Live Upwork authorization, official "
+        "policy/hidden results, human ratings and public application review remain external requirements."
+    )
+    source(
+        "proposal_variants.json; full_proposal_judge.json; production_smoke.json; assignment_audit_validation.json; "
+        "docs/RENDER_MANUAL.md; docs/ASSIGNMENT_AUDIT.md"
+    )
     doc = SimpleDocTemplate(
         str(OUT / "GigBid_RnD_Report.pdf"),
         pagesize=(595, 842),

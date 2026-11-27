@@ -5,7 +5,7 @@
 - Run the official adapter contract and fixed reply/hire evaluation. Record hidden results only from the actual hidden runner.
 - Have the student label at least 30 calibration items independently, compare the judge with Cohen's kappa, and collect a blind human pairwise panel. Do not auto-fill those labels.
 - Run actual Upwork OAuth and GitHub MCP reads only with owner authorization. Verify advertised tool names/arguments/idempotency and draft-only semantics before enabling writes.
-- Verify Compose startup with a working Docker engine, Postgres/Redis persistence and actual process-kill recovery.
+- Docker image, Postgres/Redis/Arq approval recovery and replay passed on GitHub; verify the public hosted app and remaining Qdrant/Phoenix deployment separately.
 - Deploy a reliable public URL, preload reviewer access and keep it online through grading. Put credentials only in the private classroom comment.
 - GitHub-hosted Portfolio MCP installation instructions, technical write-up, demo video and three sanitized JSON traces are published in [PUBLIC_LINKS](PUBLIC_LINKS.md). A registry package and hosted MCP/Phoenix services remain unverified.
 - Review the R&D PDF and source results. Replace no missing value with an estimate. Ensure the student can explain/change the code during the viva.

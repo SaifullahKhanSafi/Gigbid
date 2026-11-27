@@ -34854,6 +34854,8 @@
     "Raw model-plan rejection is a conservative verifier metric, not semantic truth labels",
     "Local client uses uncalibrated synthetic judge and is not official GigSim",
     "No independent human quality judgment; nulls remain null",
-    "Warm model and embedding cache; latency excludes initial downloads and hosting"
+    "Warm model and embedding cache; latency excludes initial downloads and hosting",
+    "Variants ran in fixed V0/V1/V2/V3/V4/V8 order; cache warmth can favor later variants",
+    "Other local GPU/test activity occurred during parts of the run; latency comparisons are descriptive"
   ]
 }

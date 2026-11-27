@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-27T12:54:00.750793+00:00",
-  "python_tests": 29,
+  "python_tests": 42,
   "browser_tests": 6,
   "frontend_build": 0,
   "format_check": 0,
@@ -12,5 +12,10 @@
     "supported_retention_required": true
   },
   "official_gigsim": false,
-  "source": "runtime/ci/python-tests.xml; apps/web/test-results/results.json; smoke_decisions.json; smoke_claims.json"
+  "source": "runtime/ci/python-tests.xml; apps/web/test-results/results.json; smoke_decisions.json; smoke_claims.json",
+  "production_container_evidence": "production_smoke.json",
+  "groq_actual_account_verified": false,
+  "actual_trace_id_correlation_tested": true,
+  "github_mcp_actual_ingestion_verified": true,
+  "vector_and_trace_container_evidence": "production_smoke.json"
 }

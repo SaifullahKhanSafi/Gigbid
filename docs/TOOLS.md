@@ -29,6 +29,6 @@ Portfolio evidence carries type/source/date/outcome and synthetic provenance. ra
 ## Third-party trust and limitations
 
 - Official Upwork MCP (`https://mcp.upwork.com/mcp`): first-party account authority, OAuth 2.1, minimal granted scopes; tool names and draft-only/idempotency behavior must be verified before enabling a mapped write. Actual authorization is not yet tested. [Official description](https://www.upwork.com/ai/mcp).
-- Official GitHub MCP (`https://api.githubcopilot.com/mcp/`): first-party repository read capabilities using a minimally scoped token; repository text remains untrusted and is never executed. Actual token/session verification is pending. [Official server](https://github.com/github/github-mcp-server).
+- Official GitHub MCP (`https://api.githubcopilot.com/mcp/`): first-party repository read capabilities using a minimally scoped token; repository text remains untrusted and is never executed. Official connection and actual README resource ingestion were verified on November 27; evidence is in evals/results/github_mcp_connection.json. The authenticated import UI uses the user-provided token ephemerally and scopes evidence to that tenant. [Official server](https://github.com/github/github-mcp-server).
 
 Agents receive only named allowlists from agent/mcp_client.py. Timeout/retry behavior is bounded; mutation retries keep the same idempotency key. Marketplace failures become queued retry/needs attention. No node receives the token store or a raw marketplace HTTP client.

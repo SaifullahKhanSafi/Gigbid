@@ -23,4 +23,4 @@ docker run --rm -i -e GIGBID_TENANT=local-owner gigbid-portfolio
 
 The image seeds explicitly fictional example portfolios. For your own evidence, use GigBid's authenticated portfolio upload, preserve provenance, and point your host at the same tenant/data environment. Do not pass fictional case studies off as real credentials. See `docs/TOOLS.md` and `docs/DATA_CARD.md` for contracts, annotations, trust and limitations.
 
-Package/image publication and installation from a public repository require the actual repository push. The local source is installable; no PyPI release or registry image is claimed.
+The public repository and documented Docker installation command are published. The assignment allows this installation format. No PyPI release or registry image is claimed.
