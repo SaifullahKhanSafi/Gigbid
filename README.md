@@ -55,6 +55,18 @@ Final local validation: **28 Python tests and six browser flows passed**, with s
 
 These 600-job measurements use synthetic relevance labels and cached queries. They do not establish real-world retrieval quality. The later 30-job routed-model smoke reached approval on 27 eligible jobs and skipped three. A separate synthetic client study improved replies, but did not improve hires; see the validation details.
 
+| Architecture (50 synthetic jobs each) | Bid accuracy | Execution failure | Unsupported / completed job | p95 seconds |
+|---|---:|---:|---:|---:|
+| Single ReAct | 0.580 | 0.060 | 2.021 | 4.32 |
+| Prebuilt supervisor | 0.300 | 0.260 | 0.459 | 7.70 |
+| Handwritten graph | 1.000 | 0.000 | 0.000 | 14.26 |
+
+Source: [architectures.json](evals/results/architectures.json), uniform 1.5B profile. Synthetic gold overlaps handwritten decision rules. The handwritten run ended in nine skips and 41 needs-attention states, so perfect decision accuracy does not establish usable draft quality. This differs from the later routed-model smoke.
+
+The required per-variant calibrated judge, official GigSim reply rate, unsupported claims per deployed proposal and full proposal latency/cost comparison remains incomplete. Retrieval timing above measures retrieval only. Missing measurements are not inferred from other experiments. [Detailed requirement audit](docs/ASSIGNMENT_AUDIT.md).
+
+Three published sanitized trace exports: [proposal](docs/traces/demo-1.json), [second persona](docs/traces/demo-2.json), [conversation](docs/traces/demo-3.json). These are JSON exports, not hosted Phoenix trace views.
+
 The current tables are generated into [RESULTS.md](docs/RESULTS.md) from [evals/results](evals/results). Raw records, hardware, sample sizes and limitations are included there. Run `python -m scripts.build_results_tables` after new experiments.
 
 V1 is the provisional shipped retriever selected by synthetic dev nDCG@10. High synthetic decision scores reflect rule/template overlap and do not predict performance on the missing official or hidden sets. Paid API spend is zero; hardware/electricity costs are excluded.

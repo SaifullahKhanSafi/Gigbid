@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-11-27T12:52:55.497307+00:00",
+  "dataset": "synthetic_dev",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070"
+  },
+  "mode": "retrieved evidence challenge; no LLM",
+  "rows": [
+    {
+      "job_id": "dev-ml-0000",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0000",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0000",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0001",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0001",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0001",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0002",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0002",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0002",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0003",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0003",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0003",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0004",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0004",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0004",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0005",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0005",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0005",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0006",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0006",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0006",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0007",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0007",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0007",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0008",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0008",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0008",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-ml-0009",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-web-0009",
+      "unsupported_after": 0,
+      "supported_retained": true
+    },
+    {
+      "job_id": "dev-data-0009",
+      "unsupported_after": 0,
+      "supported_retained": true
+    }
+  ]
+}

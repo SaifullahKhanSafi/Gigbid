@@ -16,11 +16,11 @@ Status is local evidence, not a claim of full grading compliance. **External** m
 | R10 deployment | Local app, Compose, Render reference | Local works; Compose daemon/public URL external |
 | A1 Portfolio | search/get/list tools, resources, prompt | Implemented/tested |
 | A2 Marketplace | constrained write schemas, annotations, dry-run/grants, receipt/wallet transaction | Local tested; official contract external |
-| A3 Workspace | slots, hold, email draft local mock | Implemented; atomic race tests partial |
+| A3 Workspace | slots, hold, email draft local mock; transactional slot and receipt writes | Tested, including concurrent booking and replay |
 | A4 live OAuth | SDK PKCE/discovery, encrypted storage, draft-only fail-closed mapping | Wired; actual flow external |
 | A5 third-party trust | official Upwork and GitHub configs/trust rationale | Connected-session verification external |
 | A6 discipline | allowlists, timeout/retry, unavailable states | Tested locally |
-| A7 Inspector/schema | in-memory MCP tests and schema snapshot | Tests done; actual Inspector screenshots pending |
+| A7 Inspector/schema | in-memory MCP tests, schema snapshot, three Inspector captures under docs/images | Locally exercised; screenshots supplied |
 | R&D A 40 tasks | fine/coarse/rewritten JSON-selection study | Measured; not a native tool-call study |
 | B1 ingestion | PDF/Markdown/source/review/proposal loaders, UI incremental index | Tested generally; GitHub token external |
 | B2 retrieval | V0,V1,V2,V3,V4,V8 | Implemented/measured |
@@ -36,7 +36,7 @@ Status is local evidence, not a claim of full grading compliance. **External** m
 | D typed API/SSE | generated TS schema, durable stream replay | Build/browser tested |
 | D five E2E tests | six tests including required flows and mobile | Passed locally with explicit model doubles |
 | E1 workers | separate local queue worker; Arq/Redis schedule | Local tested; Redis deployment unverified |
-| E2 CI | unit/schema/browser jobs and smoke eval gates | Configured; remote CI execution pending push |
+| E2 CI | unit/schema/browser jobs and 30-job decision/claim smoke on push and PR | November 27 repair pins supported Linux runner; final remote run recorded in ci_audit.json |
 | E3 tracing | trace IDs and audit, Phoenix Compose exporter | Local audit tested; hosted tracer external |
 | E4 safety | tenant auth/encryption/masking, detector probes | Tested locally; no claim of complete jailbreak protection |
 | E5 budgets | declared config, real local timings/tokens | Measured local; hidden test external |

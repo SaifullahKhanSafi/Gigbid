@@ -1,4 +1,4 @@
-"""Nine-page R&D review. Numbers are read from executed results, never hand-entered."""
+"""Ten-page R&D review. Numbers are read from executed results, never invented."""
 
 import json
 from collections import Counter
@@ -474,6 +474,18 @@ def build():
         "replay, removed evidence at dispatch, and live-feed adapter routing."
     )
     source("product_open_profile.json; local_client_outcomes.json; python-tests.xml; docs/FINAL_VALIDATION.md")
+    audit = data("assignment_audit_validation")
+    p(
+        "<b>November 27 audit:</b> "
+        + str(audit.get("python_tests", "unavailable"))
+        + " Python tests and "
+        + str(audit.get("browser_tests", "unavailable"))
+        + " browser flows passed locally. Workspace holds now save receipts atomically and reject concurrent duplicate slots. "
+        "CI pins Ubuntu 24.04 after the pinned Playwright installer failed on Ubuntu 26.04. A 30-job claim challenge checks "
+        "both fabrication removal and supported-sentence retention. Remaining research and external requirements are listed "
+        "in docs/ASSIGNMENT_AUDIT.md; CI success does not establish full assignment completion."
+    )
+    source("assignment_audit_validation.json; smoke_claims.json; docs/ASSIGNMENT_AUDIT.md; GitHub Actions run history")
     doc = SimpleDocTemplate(
         str(OUT / "GigBid_RnD_Report.pdf"),
         pagesize=(595, 842),

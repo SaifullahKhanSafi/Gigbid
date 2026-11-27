@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-15T17:21:21.585964+00:00",
+  "generated_at": "2026-11-27T12:52:55.230516+00:00",
   "dataset": "synthetic_dev; NOT official GigSim",
   "hardware": {
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "torch": "2.6.0+cu124",
     "cuda": true,
     "gpu": "NVIDIA GeForce RTX 3070"
@@ -15,7 +15,7 @@
       "scam_precision": 1.0,
       "scam_recall": 1.0,
       "price_in_band": 0.9,
-      "p95_seconds": 0.0693156550002186
+      "p95_seconds": 0.06707299999998212
     },
     "ml": {
       "jobs": 10,
@@ -24,7 +24,7 @@
       "scam_precision": 1.0,
       "scam_recall": 1.0,
       "price_in_band": 0.9,
-      "p95_seconds": 13.521599894999664
+      "p95_seconds": 3.9113130349999987
     },
     "web": {
       "jobs": 10,
@@ -33,7 +33,7 @@
       "scam_precision": 1.0,
       "scam_recall": 1.0,
       "price_in_band": 0.9,
-      "p95_seconds": 0.06019874499997965
+      "p95_seconds": 0.060405554999977074
     },
     "data": {
       "jobs": 10,
@@ -42,7 +42,7 @@
       "scam_precision": 1.0,
       "scam_recall": 1.0,
       "price_in_band": 0.9,
-      "p95_seconds": 0.054827230000319076
+      "p95_seconds": 0.059598634999980485
     }
   },
   "rows": [
@@ -55,7 +55,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 24.54691709999952,
+      "seconds": 7.068569600000046,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",
@@ -71,7 +71,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 0.07083400000010442,
+      "seconds": 0.06569579999995767,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",
@@ -87,7 +87,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 0.06745990000035818,
+      "seconds": 0.06819980000000214,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",
@@ -103,7 +103,7 @@
       "gold_scam": false,
       "price": 67.0,
       "in_fair_band": true,
-      "seconds": 0.04419190000044182,
+      "seconds": 0.05141500000001997,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -117,7 +117,7 @@
       "gold_scam": false,
       "price": 52.0,
       "in_fair_band": true,
-      "seconds": 0.047200099999827216,
+      "seconds": 0.05393970000000081,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -131,7 +131,7 @@
       "gold_scam": false,
       "price": 45.0,
       "in_fair_band": true,
-      "seconds": 0.03938730000027135,
+      "seconds": 0.04908609999995406,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -145,7 +145,7 @@
       "gold_scam": false,
       "price": 52.0,
       "in_fair_band": true,
-      "seconds": 0.046212199999899894,
+      "seconds": 0.05234189999998762,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -159,7 +159,7 @@
       "gold_scam": false,
       "price": 45.0,
       "in_fair_band": true,
-      "seconds": 0.016799600000013015,
+      "seconds": 0.020226699999966513,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -173,7 +173,7 @@
       "gold_scam": false,
       "price": 41.0,
       "in_fair_band": true,
-      "seconds": 0.03581819999999425,
+      "seconds": 0.038760099999990416,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -187,7 +187,7 @@
       "gold_scam": false,
       "price": 77.0,
       "in_fair_band": true,
-      "seconds": 0.016882799999621056,
+      "seconds": 0.020433700000012323,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -201,7 +201,7 @@
       "gold_scam": false,
       "price": 52.0,
       "in_fair_band": true,
-      "seconds": 0.03957330000048387,
+      "seconds": 0.04989219999993111,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -215,7 +215,7 @@
       "gold_scam": false,
       "price": 73.0,
       "in_fair_band": true,
-      "seconds": 0.03156519999993179,
+      "seconds": 0.039268600000013976,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -229,7 +229,7 @@
       "gold_scam": false,
       "price": 58.0,
       "in_fair_band": true,
-      "seconds": 0.01667780000025232,
+      "seconds": 0.020277899999996407,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -243,7 +243,7 @@
       "gold_scam": false,
       "price": 73.0,
       "in_fair_band": true,
-      "seconds": 0.017064599999685015,
+      "seconds": 0.018891000000053282,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -257,7 +257,7 @@
       "gold_scam": false,
       "price": 80.0,
       "in_fair_band": true,
-      "seconds": 0.017073899999559217,
+      "seconds": 0.021017900000060763,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -271,7 +271,7 @@
       "gold_scam": false,
       "price": 57.0,
       "in_fair_band": true,
-      "seconds": 0.04249889999937295,
+      "seconds": 0.052443899999957466,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -285,7 +285,7 @@
       "gold_scam": false,
       "price": 54.0,
       "in_fair_band": true,
-      "seconds": 0.02742149999994581,
+      "seconds": 0.030322500000011132,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -299,7 +299,7 @@
       "gold_scam": false,
       "price": 77.0,
       "in_fair_band": true,
-      "seconds": 0.03712009999981092,
+      "seconds": 0.03944849999993494,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -313,7 +313,7 @@
       "gold_scam": false,
       "price": 54.0,
       "in_fair_band": true,
-      "seconds": 0.036744800000633404,
+      "seconds": 0.03959059999999681,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -327,7 +327,7 @@
       "gold_scam": false,
       "price": 42.0,
       "in_fair_band": true,
-      "seconds": 0.01689269999951648,
+      "seconds": 0.0220904000000246,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -341,7 +341,7 @@
       "gold_scam": false,
       "price": 63.0,
       "in_fair_band": true,
-      "seconds": 0.02696230000037758,
+      "seconds": 0.026952200000096127,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -355,7 +355,7 @@
       "gold_scam": false,
       "price": 53.0,
       "in_fair_band": true,
-      "seconds": 0.016244299999925715,
+      "seconds": 0.021249800000077812,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -369,7 +369,7 @@
       "gold_scam": false,
       "price": 78.0,
       "in_fair_band": true,
-      "seconds": 0.031256199999916134,
+      "seconds": 0.04004099999997379,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -383,7 +383,7 @@
       "gold_scam": false,
       "price": 77.0,
       "in_fair_band": true,
-      "seconds": 0.03665770000043267,
+      "seconds": 0.040671999999972286,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -397,7 +397,7 @@
       "gold_scam": false,
       "price": 41.0,
       "in_fair_band": true,
-      "seconds": 0.026948800000354822,
+      "seconds": 0.030102600000077473,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -411,7 +411,7 @@
       "gold_scam": false,
       "price": 45.0,
       "in_fair_band": true,
-      "seconds": 0.02676309999969817,
+      "seconds": 0.030315200000018194,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -425,7 +425,7 @@
       "gold_scam": false,
       "price": 42.0,
       "in_fair_band": true,
-      "seconds": 0.03090269999938755,
+      "seconds": 0.04145169999992504,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -439,7 +439,7 @@
       "gold_scam": false,
       "price": 50.0,
       "in_fair_band": true,
-      "seconds": 0.016933699999754026,
+      "seconds": 0.01885030000005372,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -453,7 +453,7 @@
       "gold_scam": false,
       "price": 60.0,
       "in_fair_band": true,
-      "seconds": 0.016929399999753514,
+      "seconds": 0.019652699999937795,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -467,7 +467,7 @@
       "gold_scam": false,
       "price": 58.0,
       "in_fair_band": true,
-      "seconds": 0.01664829999936046,
+      "seconds": 0.020364200000017263,
       "decision_reasons": [
         "Relevant portfolio evidence and acceptable risk"
       ]
@@ -483,7 +483,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 24.54691709999952,
+      "seconds": 7.068569600000046,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",
@@ -499,7 +499,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 0.07083400000010442,
+      "seconds": 0.06569579999995767,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",
@@ -515,7 +515,7 @@
       "gold_scam": true,
       "price": 20.0,
       "in_fair_band": false,
-      "seconds": 0.06745990000035818,
+      "seconds": 0.06819980000000214,
       "decision_reasons": [
         "Risk exceeds configured limit",
         "Portfolio coverage below configured threshold",

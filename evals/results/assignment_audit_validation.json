@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-11-27T12:54:00.750793+00:00",
+  "python_tests": 29,
+  "browser_tests": 6,
+  "frontend_build": 0,
+  "format_check": 0,
+  "lint": 0,
+  "smoke": {
+    "jobs": 30,
+    "bid_f1_threshold": 0.9,
+    "max_unsupported": 0,
+    "supported_retention_required": true
+  },
+  "official_gigsim": false,
+  "source": "runtime/ci/python-tests.xml; apps/web/test-results/results.json; smoke_decisions.json; smoke_claims.json"
+}

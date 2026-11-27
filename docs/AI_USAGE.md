@@ -14,3 +14,7 @@ Incorrect suggestions/assumptions caught during development:
 - The supervisor baseline dropped its structured output because the outer workflow schema omitted the field. An explicit structured state schema corrected the experiment; initial failed measurements are retained separately.
 
 The student must review the implementation, complete actual human calibration/panel work, obtain official assets, verify deployment, and be able to explain and change the code during the viva. This disclosure does not substitute for that understanding.
+# November 27 follow-up
+
+Codex reviewed the supplied PDF against the existing implementation, read actual GitHub Actions logs and repaired `.github/workflows/`, `evals/runners/smoke.py`, `mcp_servers/workspace/server.py`, its concurrency test and the repository guard. It updated README, traceability and the report. The original failure was unsupported Playwright FFmpeg installation on Ubuntu 26.04, not a failing browser assertion. The initial stronger claim challenge incorrectly treated a whole multi-paragraph document as one sentence; the verifier split it and the challenge correctly failed. The challenge was corrected to test one cited sentence per retrieved item, with both retention and fabrication checks. No human ratings, official outcomes or hidden metrics were generated.
+

@@ -1,5 +1,7 @@
 # Completion status
 
+November 27 follow-up: see [assignment audit](ASSIGNMENT_AUDIT.md) for CI failure diagnosis, transactional workspace repairs, 29 passing Python tests, six passing browser flows and the stronger 30-job decision/claim gate. Historical November 16 results below retain their original context. Public cloud startup, human reviews and official evaluations are still unverified.
+
 ## Executed locally
 
 - Assignment and reference ZIP inspected; original implementation created in the required layout.
