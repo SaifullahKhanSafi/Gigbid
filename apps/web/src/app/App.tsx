@@ -1103,8 +1103,13 @@ function RunsPage() {
 }
 function RunPage() {
   const { id } = useParams();
-  const { run, error } = useRun(id);
-  const { data: trace } = useData<Data>("/traces/" + id);
+  const { run, error, reload } = useRun(id);
+  const { data: trace, reload: reloadTrace } = useData<Data>("/traces/" + id);
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState("");
+  useEffect(() => {
+    reloadTrace();
+  }, [run?.updated, reloadTrace]);
   return (
     <>
       <div className="page-heading">
@@ -1119,21 +1124,39 @@ function RunPage() {
           Open proposal studio <ArrowRight size={16} />
         </Link>
       </div>
-      <ErrorBox error={error || run?.error || ""} />
+      <ErrorBox error={retryError || error || run?.error || ""} />
       <div className="panel">
         <h2>Execution timeline</h2>
+        {run && (
+          <p>
+            <Badge value={run.status} /> Last updated:{" "}
+            {new Date(run.updated * 1000).toLocaleString()}
+          </p>
+        )}
         <RunTimeline events={(run?.state as Data)?.events || []} />
       </div>
       <details className="panel">
-        <summary>Inspect masked tool audit</summary>
+        <summary>Inspect masked tool audit (includes earlier attempts)</summary>
         <pre>{JSON.stringify(trace, null, 2)}</pre>
       </details>
       {run && ["needs_attention", "queued_retry"].includes(run.status) && (
         <button
           className="primary"
-          onClick={() => api("/runs/" + id + "/retry", "POST")}
+          disabled={retrying}
+          onClick={async () => {
+            setRetrying(true);
+            setRetryError("");
+            try {
+              await api("/runs/" + id + "/retry", "POST");
+              await reload();
+            } catch (err) {
+              setRetryError(String(err));
+            } finally {
+              setRetrying(false);
+            }
+          }}
         >
-          Retry saved run
+          {retrying ? "Queueing retry..." : "Retry saved run"}
         </button>
       )}
     </>

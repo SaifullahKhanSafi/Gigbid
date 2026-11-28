@@ -224,11 +224,17 @@ async def approval(run_id: str, body: Approval, user: str = Depends(current_user
 
 @router.post("/runs/{run_id}/retry", response_model=RunRecord)
 async def retry(run_id: str, user: str = Depends(current_user)):
-    record = run(run_id, user)
-    if record["status"] not in ("queued_retry", "needs_attention"):
-        raise HTTPException(409, "Run does not need a retry")
-    record.update(status="queued")
-    db.put(user, "run", run_id, record)
+    from mcp_servers.marketplace.adapters.local_sim import lock
+
+    with db.connection() as conn:
+        lock(conn, "retry:" + user + ":" + run_id)
+        record = db.get(user, "run", run_id, conn)
+        if not record:
+            raise HTTPException(404, "Run not found")
+        if record["status"] not in ("queued_retry", "needs_attention"):
+            raise HTTPException(409, "Run does not need a retry")
+        record.update(status="queued", error=None, updated=time.time())
+        db.put(user, "run", run_id, record, conn)
     await enqueue(user, run_id)
     return record
 

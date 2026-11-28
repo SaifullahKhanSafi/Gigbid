@@ -1,5 +1,49 @@
 import { test, expect, type Page } from "@playwright/test";
 
+test("retry clears stale failure and reconnects progress", async ({ page }) => {
+  await onboard(page);
+  let retried = false;
+  let streams = 0;
+  const record = () => ({
+    id: "retry-browser",
+    kind: "bid",
+    status: retried ? "awaiting_approval" : "needs_attention",
+    error: retried ? null : "Old TaskGroup failure",
+    updated: retried ? 2 : 1,
+    state: { events: [] },
+  });
+  await page.route("**/api/runs/retry-browser", (route) =>
+    route.fulfill({ json: record() }),
+  );
+  await page.route("**/api/runs/retry-browser/events", (route) => {
+    streams++;
+    return route.fulfill({
+      contentType: "text/event-stream",
+      body:
+        "event: state\ndata: " +
+        JSON.stringify(record()) +
+        "\n\nevent: settled\ndata: {}\n\n",
+    });
+  });
+  await page.route("**/api/traces/retry-browser", (route) =>
+    route.fulfill({ json: { events: [] } }),
+  );
+  await page.route("**/api/runs/retry-browser/retry", (route) => {
+    retried = true;
+    return route.fulfill({ json: record() });
+  });
+  await page.goto("/runs/retry-browser");
+  await expect(page.getByRole("alert")).toContainText("Old TaskGroup failure");
+  await page
+    .getByRole("button", { name: "Retry saved run", exact: true })
+    .click();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Retry saved run", exact: true }),
+  ).toHaveCount(0);
+  await expect.poll(() => streams).toBeGreaterThan(1);
+});
+
 async function onboard(page: Page) {
   await page.goto("/");
   await page
