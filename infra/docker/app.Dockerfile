@@ -6,7 +6,7 @@ COPY apps/web/ ./
 RUN npm run build
 
 FROM python:3.12-slim
-ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 GIGBID_ENV=production GIGBID_RUNTIME=/var/gigbid
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 GIGBID_ENV=production GIGBID_RUNTIME=/var/gigbid GIGBID_ROOT=/app PYTHONPATH=/app
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY core core

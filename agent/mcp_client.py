@@ -69,7 +69,12 @@ class ToolGateway:
                     "command": sys.executable,
                     "args": ["-m", f"mcp_servers.{server}.server"],
                     "cwd": str(ROOT),
-                    "env": dict(os.environ, GIGBID_TENANT=self.tenant),
+                    "env": dict(
+                        os.environ,
+                        GIGBID_TENANT=self.tenant,
+                        GIGBID_ROOT=str(ROOT),
+                        PYTHONPATH=os.pathsep.join(filter(None, (str(ROOT), os.getenv("PYTHONPATH", "")))),
+                    ),
                 }
         self.client = MultiServerMCPClient(configs)
         # Enter and exit SDK task-group contexts in this same owning task.

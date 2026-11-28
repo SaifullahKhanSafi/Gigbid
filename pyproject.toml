@@ -31,7 +31,7 @@ gigbid-local = "scripts.start_local:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["core*", "agent*", "rag*", "mcp_servers*", "apps.api*", "worker*", "scripts*", "evals*"]
+include = ["core*", "agent*", "rag*", "mcp_servers*", "apps.api*", "worker*", "scripts*", "evals*", "support*"]
 
 [tool.setuptools.package-data]
 agent = ["config.yaml", "prompts/*.md"]

@@ -5,8 +5,9 @@ import os
 import secrets
 import yaml
 from dotenv import load_dotenv
+from core.paths import project_root
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = project_root(__file__)
 load_dotenv(ROOT / ".env")
 if os.getenv("QDRANT_HOST") and not os.getenv("QDRANT_URL"):
     os.environ["QDRANT_URL"] = "http://" + os.environ["QDRANT_HOST"] + ":6333"

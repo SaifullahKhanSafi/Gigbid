@@ -149,3 +149,7 @@ envVarGroups:
     value: '1'
   - key: TOKENIZERS_PARALLELISM
     value: 'false'
+  - key: GIGBID_ROOT
+    value: /app
+  - key: PYTHONPATH
+    value: /app

@@ -4,7 +4,7 @@ import asyncio
 import json
 import os
 import subprocess
-import sys
+import shutil
 import time
 import uuid
 from pathlib import Path
@@ -31,7 +31,10 @@ def main():
     worker = None
 
     def start_worker():
-        return subprocess.Popen([sys.executable, "-m", "arq", "worker.settings.WorkerSettings"], stdout=log, stderr=log)
+        executable = shutil.which("arq")
+        if not executable:
+            raise RuntimeError("Installed Arq console entrypoint is missing")
+        return subprocess.Popen([executable, "worker.settings.WorkerSettings"], stdout=log, stderr=log)
 
     def stop_worker():
         if worker and worker.poll() is None:

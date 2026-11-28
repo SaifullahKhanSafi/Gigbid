@@ -43,3 +43,17 @@ The Blueprint requires owner-provided secrets and a model endpoint. Applying it 
 Declared budgets are in `agent/config.yaml`; measured p50/p95, tokens and paid API charges are in results JSON. Full-graph latency includes MCP and model calls; retrieval-only timings do not measure the product. Cold startup and concurrent GPU experiments can dominate latency. Paid API spend is zero for local runs, not zero total operating cost. Hardware/electricity/hosting costs are unmeasured.
 
 Phoenix receives OTLP spans when configured. Tool arguments/results and node usage are masked in the append-only audit, and every call carries a run trace ID. OAuth tokens are encrypted and never included in trace records. Pattern PII masking is imperfect; review exports before publishing public traces.
+# Installed worker cannot find seeded data
+
+If `get_job` reports `/usr/local/lib/python3.12/site-packages/data/processed/jobs.json` missing, the installed console entrypoint resolved resources beside the wheel instead of the application checkout. The fixed Docker images set `GIGBID_ROOT=/app` and `PYTHONPATH=/app`; MCP subprocesses inherit the same explicit project root. Seeded jobs remain under `/app/data/processed`.
+
+Redeploy both web and worker from the fixed commit, then retry the saved run once. As an immediate configuration repair for an older image, set `PYTHONPATH=/app` on both services and redeploy. The shared Blueprint group now also includes both root variables.
+
+In the Render worker shell, verify without printing credentials:
+
+```sh
+python -c "from core.settings import ROOT; from mcp_servers.marketplace.adapters.local_sim import jobs; print(ROOT); print(len(jobs()))"
+```
+
+Expected for the seeded demonstration: `/app`, followed by `36`. Container CI also checks the installed wheel with `python -I` from `/tmp` and runs the same `arq worker.settings.WorkerSettings` console entrypoint used by Render.
+
